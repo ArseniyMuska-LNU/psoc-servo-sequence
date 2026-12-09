@@ -1,0 +1,6 @@
+D:\PsOC\Indiv_task\Workspace\ServoSequence.cydsn\ServoSequence.cyprj|0e1e3414-e59a-4b6f-9d40-3715179bbc2c
+E:\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\default\CyAnnotationLibrary\CyAnnotationLibrary.cylib\CyAnnotationLibrary.cyprj|11a2a532-a6ab-431b-bc8a-2c6ddaa55387
+C:\Users\Арсен\Documents\PSoC Creator\4.4\Downloads ( 4.4).cylib\Downloads ( 4.4).cyprj|c09d44d0-70e7-44ca-8125-0fb4ef9ee775
+E:\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibraryupdates\CyComponentLibraryUpdates.cylib\CyComponentLibraryUpdates.cyprj|3df18736-8c62-44e2-bbfd-a6d9d5c4bc8c
+E:\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibrary\CyComponentLibrary.cylib\CyComponentLibrary.cyprj|7ee33e2b-0b58-4eda-afef-9e35ccda9ef4
+E:\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cyprimitives\CyPrimitives.cylib\CyPrimitives.cyprj|09bcdc9b-9947-4cec-b60a-3514402489ca

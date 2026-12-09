@@ -1,0 +1,3935 @@
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 1
+
+
+   1              		.syntax unified
+   2              		.cpu cortex-m3
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.thumb
+  14              		.syntax unified
+  15              		.file	"main.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.TimerTickHandler,"ax",%progbits
+  20              		.align	2
+  21              		.global	TimerTickHandler
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	TimerTickHandler, %function
+  25              	TimerTickHandler:
+  26              	.LFB64:
+  27              		.file 1 "main.c"
+   1:main.c        **** #include "project.h"
+   2:main.c        **** #include <stdlib.h>
+   3:main.c        **** #include <string.h>
+   4:main.c        **** #include <stdio.h>
+   5:main.c        **** 
+   6:main.c        **** #define DEBOUNCE_MS 30u
+   7:main.c        **** 
+   8:main.c        **** static volatile uint32 elapsedMs = 0u;
+   9:main.c        **** 
+  10:main.c        **** CY_ISR(TimerTickHandler)
+  11:main.c        **** {
+  28              		.loc 1 11 0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32 0000 08B5     		push	{r3, lr}
+  33              		.cfi_def_cfa_offset 8
+  34              		.cfi_offset 3, -8
+  35              		.cfi_offset 14, -4
+  12:main.c        ****     (void)Timer_ms_ReadStatusRegister();
+  36              		.loc 1 12 0
+  37 0002 FFF7FEFF 		bl	Timer_ms_ReadStatusRegister
+  38              	.LVL0:
+  13:main.c        ****     elapsedMs++;
+  39              		.loc 1 13 0
+  40 0006 024A     		ldr	r2, .L3
+  41 0008 1368     		ldr	r3, [r2]
+  42 000a 0133     		adds	r3, r3, #1
+  43 000c 1360     		str	r3, [r2]
+  44 000e 08BD     		pop	{r3, pc}
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 2
+
+
+  45              	.L4:
+  46              		.align	2
+  47              	.L3:
+  48 0010 00000000 		.word	.LANCHOR0
+  49              		.cfi_endproc
+  50              	.LFE64:
+  51              		.size	TimerTickHandler, .-TimerTickHandler
+  52              		.section	.text.startStep,"ax",%progbits
+  53              		.align	2
+  54              		.thumb
+  55              		.thumb_func
+  56              		.type	startStep, %function
+  57              	startStep:
+  58              	.LFB65:
+  14:main.c        **** }
+  15:main.c        **** 
+  16:main.c        **** #define MAX_STEPS 5u
+  17:main.c        **** #define MAX_HOLD_MS 60000L
+  18:main.c        **** 
+  19:main.c        **** typedef struct
+  20:main.c        **** {
+  21:main.c        ****     uint16 angle;
+  22:main.c        ****     uint32 holdMs;
+  23:main.c        **** } ServoStep;
+  24:main.c        **** 
+  25:main.c        **** static ServoStep steps[MAX_STEPS];
+  26:main.c        **** static uint8 stepCount = 0u;
+  27:main.c        **** 
+  28:main.c        **** static uint32 startStep(uint8 index)
+  29:main.c        **** {
+  59              		.loc 1 29 0
+  60              		.cfi_startproc
+  61              		@ args = 0, pretend = 0, frame = 64
+  62              		@ frame_needed = 0, uses_anonymous_args = 0
+  63              	.LVL1:
+  64 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  65              		.cfi_def_cfa_offset 24
+  66              		.cfi_offset 4, -24
+  67              		.cfi_offset 5, -20
+  68              		.cfi_offset 6, -16
+  69              		.cfi_offset 7, -12
+  70              		.cfi_offset 8, -8
+  71              		.cfi_offset 14, -4
+  72 0004 94B0     		sub	sp, sp, #80
+  73              		.cfi_def_cfa_offset 104
+  74 0006 0546     		mov	r5, r0
+  30:main.c        ****     char message[64];
+  31:main.c        ****     uint16 angle = steps[index].angle;
+  75              		.loc 1 31 0
+  76 0008 144C     		ldr	r4, .L7
+  77 000a 04EBC007 		add	r7, r4, r0, lsl #3
+  78 000e BE88     		ldrh	r6, [r7, #4]
+  79              	.LVL2:
+  32:main.c        ****     uint16 pulseUs = (uint16)(1000L + (long)angle * 1000L / 180L);
+  80              		.loc 1 32 0
+  81 0010 4FF47A73 		mov	r3, #1000
+  82 0014 03FB06F3 		mul	r3, r3, r6
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 3
+
+
+  83 0018 1148     		ldr	r0, .L7+4
+  84              	.LVL3:
+  85 001a 80FB0320 		smull	r2, r0, r0, r3
+  86 001e 1844     		add	r0, r0, r3
+  87 0020 DB17     		asrs	r3, r3, #31
+  88 0022 C3EBE010 		rsb	r0, r3, r0, asr #7
+  89 0026 80B2     		uxth	r0, r0
+  90 0028 00F57A70 		add	r0, r0, #1000
+  91              	.LVL4:
+  33:main.c        ****     uint32 startedMs;
+  34:main.c        **** 
+  35:main.c        ****     PWM_Servo_WriteCompare(pulseUs);
+  92              		.loc 1 35 0
+  93 002c 80B2     		uxth	r0, r0
+  94 002e FFF7FEFF 		bl	PWM_Servo_WriteCompare
+  95              	.LVL5:
+  36:main.c        ****     startedMs = elapsedMs;
+  96              		.loc 1 36 0
+  97 0032 D4F80080 		ldr	r8, [r4]
+  98              	.LVL6:
+  37:main.c        **** 
+  38:main.c        ****     snprintf(message, sizeof(message),
+  39:main.c        ****              "STEP %u/%u ANGLE %u HOLD %lu ms\r\n",
+  40:main.c        ****              (unsigned)(index + 1u),
+  41:main.c        ****              (unsigned)stepCount,
+  42:main.c        ****              (unsigned)angle,
+  43:main.c        ****              (unsigned long)steps[index].holdMs);
+  99              		.loc 1 43 0
+ 100 0036 BB68     		ldr	r3, [r7, #8]
+  38:main.c        ****              "STEP %u/%u ANGLE %u HOLD %lu ms\r\n",
+ 101              		.loc 1 38 0
+ 102 0038 0293     		str	r3, [sp, #8]
+ 103 003a 0196     		str	r6, [sp, #4]
+ 104 003c 94F82C30 		ldrb	r3, [r4, #44]	@ zero_extendqisi2
+ 105 0040 0093     		str	r3, [sp]
+ 106 0042 6B1C     		adds	r3, r5, #1
+ 107 0044 074A     		ldr	r2, .L7+8
+ 108 0046 4021     		movs	r1, #64
+ 109 0048 04A8     		add	r0, sp, #16
+ 110 004a FFF7FEFF 		bl	snprintf
+ 111              	.LVL7:
+  44:main.c        ****     UART_PutString(message);
+ 112              		.loc 1 44 0
+ 113 004e 04A8     		add	r0, sp, #16
+ 114 0050 FFF7FEFF 		bl	UART_PutString
+ 115              	.LVL8:
+  45:main.c        **** 
+  46:main.c        ****     return startedMs;
+  47:main.c        **** }
+ 116              		.loc 1 47 0
+ 117 0054 4046     		mov	r0, r8
+ 118 0056 14B0     		add	sp, sp, #80
+ 119              		.cfi_def_cfa_offset 24
+ 120              		@ sp needed
+ 121 0058 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 122              	.LVL9:
+ 123              	.L8:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 4
+
+
+ 124              		.align	2
+ 125              	.L7:
+ 126 005c 00000000 		.word	.LANCHOR0
+ 127 0060 B7600BB6 		.word	-1240768329
+ 128 0064 00000000 		.word	.LC0
+ 129              		.cfi_endproc
+ 130              	.LFE65:
+ 131              		.size	startStep, .-startStep
+ 132              		.section	.text.addStep,"ax",%progbits
+ 133              		.align	2
+ 134              		.thumb
+ 135              		.thumb_func
+ 136              		.type	addStep, %function
+ 137              	addStep:
+ 138              	.LFB66:
+  48:main.c        **** 
+  49:main.c        **** static void addStep(const char *arguments)
+  50:main.c        **** {
+ 139              		.loc 1 50 0
+ 140              		.cfi_startproc
+ 141              		@ args = 0, pretend = 0, frame = 8
+ 142              		@ frame_needed = 0, uses_anonymous_args = 0
+ 143              	.LVL10:
+ 144 0000 30B5     		push	{r4, r5, lr}
+ 145              		.cfi_def_cfa_offset 12
+ 146              		.cfi_offset 4, -12
+ 147              		.cfi_offset 5, -8
+ 148              		.cfi_offset 14, -4
+ 149 0002 83B0     		sub	sp, sp, #12
+ 150              		.cfi_def_cfa_offset 24
+ 151 0004 0446     		mov	r4, r0
+  51:main.c        ****     char *end;
+  52:main.c        ****     const char *holdText;
+  53:main.c        ****     long angle;
+  54:main.c        ****     long holdMs;
+  55:main.c        **** 
+  56:main.c        ****     /* Перше число — кут. Після нього має бути пробіл. */
+  57:main.c        ****     angle = strtol(arguments, &end, 10);
+ 152              		.loc 1 57 0
+ 153 0006 0A22     		movs	r2, #10
+ 154 0008 01A9     		add	r1, sp, #4
+ 155 000a FFF7FEFF 		bl	strtol
+ 156              	.LVL11:
+ 157 000e 0546     		mov	r5, r0
+ 158              	.LVL12:
+  58:main.c        ****     if (end == arguments || *end != ' ')
+ 159              		.loc 1 58 0
+ 160 0010 0198     		ldr	r0, [sp, #4]
+ 161              	.LVL13:
+ 162 0012 8442     		cmp	r4, r0
+ 163 0014 02D0     		beq	.L10
+ 164              		.loc 1 58 0 is_stmt 0 discriminator 1
+ 165 0016 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 166 0018 202B     		cmp	r3, #32
+ 167 001a 03D0     		beq	.L11
+ 168              	.L10:
+  59:main.c        ****     {
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 5
+
+
+  60:main.c        ****         UART_PutString("ERR: use ADD angle hold_ms\r\n");
+ 169              		.loc 1 60 0 is_stmt 1
+ 170 001c 2048     		ldr	r0, .L20
+ 171 001e FFF7FEFF 		bl	UART_PutString
+ 172              	.LVL14:
+  61:main.c        ****         return;
+ 173              		.loc 1 61 0
+ 174 0022 3AE0     		b	.L9
+ 175              	.L11:
+  62:main.c        ****     }
+  63:main.c        **** 
+  64:main.c        ****     /* Друге число — витримка в мілісекундах. */
+  65:main.c        ****     holdText = end + 1;
+ 176              		.loc 1 65 0
+ 177 0024 441C     		adds	r4, r0, #1
+ 178              	.LVL15:
+  66:main.c        ****     holdMs = strtol(holdText, &end, 10);
+ 179              		.loc 1 66 0
+ 180 0026 0A22     		movs	r2, #10
+ 181 0028 01A9     		add	r1, sp, #4
+ 182 002a 2046     		mov	r0, r4
+ 183 002c FFF7FEFF 		bl	strtol
+ 184              	.LVL16:
+  67:main.c        ****     if (end == holdText || *end != '\0')
+ 185              		.loc 1 67 0
+ 186 0030 019B     		ldr	r3, [sp, #4]
+ 187 0032 9C42     		cmp	r4, r3
+ 188 0034 01D0     		beq	.L13
+ 189              		.loc 1 67 0 is_stmt 0 discriminator 1
+ 190 0036 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 191 0038 1BB1     		cbz	r3, .L14
+ 192              	.L13:
+  68:main.c        ****     {
+  69:main.c        ****         UART_PutString("ERR: use ADD angle hold_ms\r\n");
+ 193              		.loc 1 69 0 is_stmt 1
+ 194 003a 1948     		ldr	r0, .L20
+ 195              	.LVL17:
+ 196 003c FFF7FEFF 		bl	UART_PutString
+ 197              	.LVL18:
+  70:main.c        ****         return;
+ 198              		.loc 1 70 0
+ 199 0040 2BE0     		b	.L9
+ 200              	.LVL19:
+ 201              	.L14:
+  71:main.c        ****     }
+  72:main.c        **** 
+  73:main.c        ****     if (angle < 0 || angle > 180)
+ 202              		.loc 1 73 0
+ 203 0042 B42D     		cmp	r5, #180
+ 204 0044 03D9     		bls	.L15
+  74:main.c        ****     {
+  75:main.c        ****         UART_PutString("ERR: angle must be 0..180\r\n");
+ 205              		.loc 1 75 0
+ 206 0046 1748     		ldr	r0, .L20+4
+ 207              	.LVL20:
+ 208 0048 FFF7FEFF 		bl	UART_PutString
+ 209              	.LVL21:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 6
+
+
+  76:main.c        ****         return;
+ 210              		.loc 1 76 0
+ 211 004c 25E0     		b	.L9
+ 212              	.LVL22:
+ 213              	.L15:
+  77:main.c        ****     }
+  78:main.c        **** 
+  79:main.c        ****     if (holdMs < 1 || holdMs > MAX_HOLD_MS)
+ 214              		.loc 1 79 0
+ 215 004e 421E     		subs	r2, r0, #1
+ 216 0050 4EF65F23 		movw	r3, #59999
+ 217 0054 9A42     		cmp	r2, r3
+ 218 0056 03D9     		bls	.L16
+  80:main.c        ****     {
+  81:main.c        ****         UART_PutString("ERR: hold must be 1..60000 ms\r\n");
+ 219              		.loc 1 81 0
+ 220 0058 1348     		ldr	r0, .L20+8
+ 221              	.LVL23:
+ 222 005a FFF7FEFF 		bl	UART_PutString
+ 223              	.LVL24:
+  82:main.c        ****         return;
+ 224              		.loc 1 82 0
+ 225 005e 1CE0     		b	.L9
+ 226              	.LVL25:
+ 227              	.L16:
+  83:main.c        ****     }
+  84:main.c        **** 
+  85:main.c        ****     if (stepCount >= MAX_STEPS)
+ 228              		.loc 1 85 0
+ 229 0060 124B     		ldr	r3, .L20+12
+ 230 0062 93F82C30 		ldrb	r3, [r3, #44]	@ zero_extendqisi2
+ 231 0066 042B     		cmp	r3, #4
+ 232 0068 03D9     		bls	.L17
+  86:main.c        ****     {
+  87:main.c        ****         UART_PutString("ERR: sequence is full\r\n");
+ 233              		.loc 1 87 0
+ 234 006a 1148     		ldr	r0, .L20+16
+ 235              	.LVL26:
+ 236 006c FFF7FEFF 		bl	UART_PutString
+ 237              	.LVL27:
+  88:main.c        ****         return;
+ 238              		.loc 1 88 0
+ 239 0070 13E0     		b	.L9
+ 240              	.LVL28:
+ 241              	.L17:
+  89:main.c        ****     }
+  90:main.c        **** 
+  91:main.c        ****     steps[stepCount].angle = (uint16)angle;
+ 242              		.loc 1 91 0
+ 243 0072 0E4C     		ldr	r4, .L20+12
+ 244              	.LVL29:
+ 245 0074 04EBC302 		add	r2, r4, r3, lsl #3
+ 246 0078 9580     		strh	r5, [r2, #4]	@ movhi
+  92:main.c        ****     steps[stepCount].holdMs = (uint32)holdMs;
+ 247              		.loc 1 92 0
+ 248 007a 9060     		str	r0, [r2, #8]
+  93:main.c        ****     stepCount++;
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 7
+
+
+ 249              		.loc 1 93 0
+ 250 007c 0133     		adds	r3, r3, #1
+ 251 007e 84F82C30 		strb	r3, [r4, #44]
+  94:main.c        **** 
+  95:main.c        ****     UART_PutString("OK: step ");
+ 252              		.loc 1 95 0
+ 253 0082 0C48     		ldr	r0, .L20+20
+ 254              	.LVL30:
+ 255 0084 FFF7FEFF 		bl	UART_PutString
+ 256              	.LVL31:
+  96:main.c        ****     UART_PutChar((uint8)('0' + stepCount));
+ 257              		.loc 1 96 0
+ 258 0088 94F82C00 		ldrb	r0, [r4, #44]	@ zero_extendqisi2
+ 259 008c 3030     		adds	r0, r0, #48
+ 260 008e C0B2     		uxtb	r0, r0
+ 261 0090 FFF7FEFF 		bl	UART_PutChar
+ 262              	.LVL32:
+  97:main.c        ****     UART_PutString("/5 added\r\n");
+ 263              		.loc 1 97 0
+ 264 0094 0848     		ldr	r0, .L20+24
+ 265 0096 FFF7FEFF 		bl	UART_PutString
+ 266              	.LVL33:
+ 267              	.L9:
+  98:main.c        **** }
+ 268              		.loc 1 98 0
+ 269 009a 03B0     		add	sp, sp, #12
+ 270              		.cfi_def_cfa_offset 12
+ 271              		@ sp needed
+ 272 009c 30BD     		pop	{r4, r5, pc}
+ 273              	.LVL34:
+ 274              	.L21:
+ 275 009e 00BF     		.align	2
+ 276              	.L20:
+ 277 00a0 24000000 		.word	.LC1
+ 278 00a4 44000000 		.word	.LC2
+ 279 00a8 60000000 		.word	.LC3
+ 280 00ac 00000000 		.word	.LANCHOR0
+ 281 00b0 80000000 		.word	.LC4
+ 282 00b4 98000000 		.word	.LC5
+ 283 00b8 A4000000 		.word	.LC6
+ 284              		.cfi_endproc
+ 285              	.LFE66:
+ 286              		.size	addStep, .-addStep
+ 287              		.section	.text.handleCommand,"ax",%progbits
+ 288              		.align	2
+ 289              		.thumb
+ 290              		.thumb_func
+ 291              		.type	handleCommand, %function
+ 292              	handleCommand:
+ 293              	.LFB67:
+  99:main.c        **** 
+ 100:main.c        **** static void handleCommand(const char *line, uint8 autoMode, uint8 currentStep)
+ 101:main.c        **** {
+ 294              		.loc 1 101 0
+ 295              		.cfi_startproc
+ 296              		@ args = 0, pretend = 0, frame = 88
+ 297              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 8
+
+
+ 298              	.LVL35:
+ 299 0000 70B5     		push	{r4, r5, r6, lr}
+ 300              		.cfi_def_cfa_offset 16
+ 301              		.cfi_offset 4, -16
+ 302              		.cfi_offset 5, -12
+ 303              		.cfi_offset 6, -8
+ 304              		.cfi_offset 14, -4
+ 305 0002 9AB0     		sub	sp, sp, #104
+ 306              		.cfi_def_cfa_offset 120
+ 307 0004 0446     		mov	r4, r0
+ 308 0006 0D46     		mov	r5, r1
+ 309 0008 1646     		mov	r6, r2
+ 102:main.c        ****     const char *argument;
+ 103:main.c        ****     char *end;
+ 104:main.c        ****     long angle;
+ 105:main.c        ****     uint16 pulseUs;
+ 106:main.c        ****     
+ 107:main.c        ****     if (strcmp(line, "STATUS") == 0)
+ 310              		.loc 1 107 0
+ 311 000a 4049     		ldr	r1, .L37
+ 312              	.LVL36:
+ 313 000c FFF7FEFF 		bl	strcmp
+ 314              	.LVL37:
+ 315 0010 E8B9     		cbnz	r0, .L23
+ 316              	.LBB2:
+ 108:main.c        ****     {
+ 109:main.c        ****         char message[80];
+ 110:main.c        **** 
+ 111:main.c        ****         if (autoMode)
+ 317              		.loc 1 111 0
+ 318 0012 85B1     		cbz	r5, .L24
+ 112:main.c        ****         {
+ 113:main.c        ****             snprintf(message, sizeof(message),
+ 114:main.c        ****                      "MODE AUTO | STEP %u/%u | ANGLE %u | HOLD %lu ms\r\n",
+ 115:main.c        ****                      (unsigned)(currentStep + 1u),
+ 116:main.c        ****                      (unsigned)stepCount,
+ 117:main.c        ****                      (unsigned)steps[currentStep].angle,
+ 319              		.loc 1 117 0
+ 320 0014 3E4B     		ldr	r3, .L37+4
+ 321 0016 03EBC602 		add	r2, r3, r6, lsl #3
+ 322 001a 9188     		ldrh	r1, [r2, #4]
+ 118:main.c        ****                      (unsigned long)steps[currentStep].holdMs);
+ 323              		.loc 1 118 0
+ 324 001c 9268     		ldr	r2, [r2, #8]
+ 113:main.c        ****                      "MODE AUTO | STEP %u/%u | ANGLE %u | HOLD %lu ms\r\n",
+ 325              		.loc 1 113 0
+ 326 001e 0292     		str	r2, [sp, #8]
+ 327 0020 0191     		str	r1, [sp, #4]
+ 328 0022 93F82C30 		ldrb	r3, [r3, #44]	@ zero_extendqisi2
+ 329 0026 0093     		str	r3, [sp]
+ 330 0028 731C     		adds	r3, r6, #1
+ 331 002a 3A4A     		ldr	r2, .L37+8
+ 332 002c 5021     		movs	r1, #80
+ 333 002e 05A8     		add	r0, sp, #20
+ 334 0030 FFF7FEFF 		bl	snprintf
+ 335              	.LVL38:
+ 336 0034 07E0     		b	.L25
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 9
+
+
+ 337              	.L24:
+ 119:main.c        ****         }
+ 120:main.c        ****         else
+ 121:main.c        ****         {
+ 122:main.c        ****             snprintf(message, sizeof(message),
+ 338              		.loc 1 122 0
+ 339 0036 364B     		ldr	r3, .L37+4
+ 340 0038 93F82C30 		ldrb	r3, [r3, #44]	@ zero_extendqisi2
+ 341 003c 364A     		ldr	r2, .L37+12
+ 342 003e 5021     		movs	r1, #80
+ 343 0040 05A8     		add	r0, sp, #20
+ 344 0042 FFF7FEFF 		bl	snprintf
+ 345              	.LVL39:
+ 346              	.L25:
+ 123:main.c        ****                      "MODE MANUAL | STEPS %u/5\r\n",
+ 124:main.c        ****                      (unsigned)stepCount);
+ 125:main.c        ****         }
+ 126:main.c        **** 
+ 127:main.c        ****         UART_PutString(message);
+ 347              		.loc 1 127 0
+ 348 0046 05A8     		add	r0, sp, #20
+ 349 0048 FFF7FEFF 		bl	UART_PutString
+ 350              	.LVL40:
+ 351 004c 5CE0     		b	.L22
+ 352              	.L23:
+ 353              	.LBE2:
+ 128:main.c        ****         return;
+ 129:main.c        ****     }
+ 130:main.c        ****     
+ 131:main.c        ****     if (strcmp(line, "CLEAR") == 0)
+ 354              		.loc 1 131 0
+ 355 004e 3349     		ldr	r1, .L37+16
+ 356 0050 2046     		mov	r0, r4
+ 357 0052 FFF7FEFF 		bl	strcmp
+ 358              	.LVL41:
+ 359 0056 60B9     		cbnz	r0, .L27
+ 132:main.c        ****     {
+ 133:main.c        ****         if (autoMode)
+ 360              		.loc 1 133 0
+ 361 0058 1DB1     		cbz	r5, .L28
+ 134:main.c        ****         {
+ 135:main.c        ****             UART_PutString("ERR: switch to MANUAL\r\n");
+ 362              		.loc 1 135 0
+ 363 005a 3148     		ldr	r0, .L37+20
+ 364 005c FFF7FEFF 		bl	UART_PutString
+ 365              	.LVL42:
+ 136:main.c        ****             return;
+ 366              		.loc 1 136 0
+ 367 0060 52E0     		b	.L22
+ 368              	.L28:
+ 137:main.c        ****         }
+ 138:main.c        **** 
+ 139:main.c        ****         stepCount = 0u;
+ 369              		.loc 1 139 0
+ 370 0062 0022     		movs	r2, #0
+ 371 0064 2A4B     		ldr	r3, .L37+4
+ 372 0066 83F82C20 		strb	r2, [r3, #44]
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 10
+
+
+ 140:main.c        ****         UART_PutString("OK: sequence cleared\r\n");
+ 373              		.loc 1 140 0
+ 374 006a 2E48     		ldr	r0, .L37+24
+ 375 006c FFF7FEFF 		bl	UART_PutString
+ 376              	.LVL43:
+ 141:main.c        ****         return;
+ 377              		.loc 1 141 0
+ 378 0070 4AE0     		b	.L22
+ 379              	.L27:
+ 142:main.c        ****     }
+ 143:main.c        ****     
+ 144:main.c        ****     if (strncmp(line, "ADD ", 4u) == 0)
+ 380              		.loc 1 144 0
+ 381 0072 0422     		movs	r2, #4
+ 382 0074 2C49     		ldr	r1, .L37+28
+ 383 0076 2046     		mov	r0, r4
+ 384 0078 FFF7FEFF 		bl	strncmp
+ 385              	.LVL44:
+ 386 007c 40B9     		cbnz	r0, .L29
+ 145:main.c        ****     {
+ 146:main.c        ****         if (autoMode)
+ 387              		.loc 1 146 0
+ 388 007e 1DB1     		cbz	r5, .L30
+ 147:main.c        ****         {
+ 148:main.c        ****             UART_PutString("ERR: switch to MANUAL\r\n");
+ 389              		.loc 1 148 0
+ 390 0080 2748     		ldr	r0, .L37+20
+ 391 0082 FFF7FEFF 		bl	UART_PutString
+ 392              	.LVL45:
+ 149:main.c        ****             return;
+ 393              		.loc 1 149 0
+ 394 0086 3FE0     		b	.L22
+ 395              	.L30:
+ 150:main.c        ****         }
+ 151:main.c        **** 
+ 152:main.c        ****         addStep(line + 4);
+ 396              		.loc 1 152 0
+ 397 0088 201D     		adds	r0, r4, #4
+ 398 008a FFF7FEFF 		bl	addStep
+ 399              	.LVL46:
+ 153:main.c        ****         return;
+ 400              		.loc 1 153 0
+ 401 008e 3BE0     		b	.L22
+ 402              	.L29:
+ 154:main.c        ****     }
+ 155:main.c        **** 
+ 156:main.c        ****     if (strncmp(line, "SET ", 4u) != 0)
+ 403              		.loc 1 156 0
+ 404 0090 0422     		movs	r2, #4
+ 405 0092 2649     		ldr	r1, .L37+32
+ 406 0094 2046     		mov	r0, r4
+ 407 0096 FFF7FEFF 		bl	strncmp
+ 408              	.LVL47:
+ 409 009a 48B1     		cbz	r0, .L31
+ 157:main.c        ****     {
+ 158:main.c        ****         UART_PutString("ERR: received [");
+ 410              		.loc 1 158 0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 11
+
+
+ 411 009c 2448     		ldr	r0, .L37+36
+ 412 009e FFF7FEFF 		bl	UART_PutString
+ 413              	.LVL48:
+ 159:main.c        ****         UART_PutString(line);
+ 414              		.loc 1 159 0
+ 415 00a2 2046     		mov	r0, r4
+ 416 00a4 FFF7FEFF 		bl	UART_PutString
+ 417              	.LVL49:
+ 160:main.c        ****         UART_PutString("]\r\n");
+ 418              		.loc 1 160 0
+ 419 00a8 2248     		ldr	r0, .L37+40
+ 420 00aa FFF7FEFF 		bl	UART_PutString
+ 421              	.LVL50:
+ 161:main.c        ****         return;
+ 422              		.loc 1 161 0
+ 423 00ae 2BE0     		b	.L22
+ 424              	.L31:
+ 162:main.c        ****     }
+ 163:main.c        **** 
+ 164:main.c        ****     argument = line + 4;
+ 425              		.loc 1 164 0
+ 426 00b0 0434     		adds	r4, r4, #4
+ 427              	.LVL51:
+ 165:main.c        ****     angle = strtol(argument, &end, 10);
+ 428              		.loc 1 165 0
+ 429 00b2 0A22     		movs	r2, #10
+ 430 00b4 19A9     		add	r1, sp, #100
+ 431 00b6 2046     		mov	r0, r4
+ 432 00b8 FFF7FEFF 		bl	strtol
+ 433              	.LVL52:
+ 166:main.c        **** 
+ 167:main.c        ****     if (end == argument || *end != '\0' || angle < 0 || angle > 180)
+ 434              		.loc 1 167 0
+ 435 00bc 199B     		ldr	r3, [sp, #100]
+ 436 00be 9C42     		cmp	r4, r3
+ 437 00c0 05D0     		beq	.L32
+ 438              		.loc 1 167 0 is_stmt 0 discriminator 1
+ 439 00c2 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 440 00c4 1BB9     		cbnz	r3, .L32
+ 441              		.loc 1 167 0 discriminator 2
+ 442 00c6 0028     		cmp	r0, #0
+ 443 00c8 01DB     		blt	.L32
+ 444              		.loc 1 167 0 discriminator 3
+ 445 00ca B428     		cmp	r0, #180
+ 446 00cc 03DD     		ble	.L33
+ 447              	.L32:
+ 168:main.c        ****     {
+ 169:main.c        ****         UART_PutString("ERR: angle must be 0..180\r\n");
+ 448              		.loc 1 169 0 is_stmt 1
+ 449 00ce 1A48     		ldr	r0, .L37+44
+ 450              	.LVL53:
+ 451 00d0 FFF7FEFF 		bl	UART_PutString
+ 452              	.LVL54:
+ 170:main.c        ****         return;
+ 453              		.loc 1 170 0
+ 454 00d4 18E0     		b	.L22
+ 455              	.LVL55:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 12
+
+
+ 456              	.L33:
+ 171:main.c        ****     }
+ 172:main.c        **** 
+ 173:main.c        ****     if (autoMode)
+ 457              		.loc 1 173 0
+ 458 00d6 1DB1     		cbz	r5, .L34
+ 174:main.c        ****     {
+ 175:main.c        ****         UART_PutString("ERR: switch to MANUAL\r\n");
+ 459              		.loc 1 175 0
+ 460 00d8 1148     		ldr	r0, .L37+20
+ 461              	.LVL56:
+ 462 00da FFF7FEFF 		bl	UART_PutString
+ 463              	.LVL57:
+ 176:main.c        ****         return;
+ 464              		.loc 1 176 0
+ 465 00de 13E0     		b	.L22
+ 466              	.LVL58:
+ 467              	.L34:
+ 177:main.c        ****     }
+ 178:main.c        **** 
+ 179:main.c        ****     pulseUs = (uint16)(1000L + angle * 1000L / 180L);
+ 468              		.loc 1 179 0
+ 469 00e0 4FF47A73 		mov	r3, #1000
+ 470 00e4 03FB00F0 		mul	r0, r3, r0
+ 471              	.LVL59:
+ 472 00e8 144B     		ldr	r3, .L37+48
+ 473 00ea 83FB0023 		smull	r2, r3, r3, r0
+ 474 00ee 0344     		add	r3, r3, r0
+ 475 00f0 C017     		asrs	r0, r0, #31
+ 476 00f2 C0EBE310 		rsb	r0, r0, r3, asr #7
+ 477 00f6 80B2     		uxth	r0, r0
+ 478 00f8 00F57A70 		add	r0, r0, #1000
+ 479              	.LVL60:
+ 180:main.c        ****     PWM_Servo_WriteCompare(pulseUs);
+ 480              		.loc 1 180 0
+ 481 00fc 80B2     		uxth	r0, r0
+ 482 00fe FFF7FEFF 		bl	PWM_Servo_WriteCompare
+ 483              	.LVL61:
+ 181:main.c        ****     UART_PutString("OK\r\n");
+ 484              		.loc 1 181 0
+ 485 0102 0F48     		ldr	r0, .L37+52
+ 486 0104 FFF7FEFF 		bl	UART_PutString
+ 487              	.LVL62:
+ 488              	.L22:
+ 182:main.c        **** }
+ 489              		.loc 1 182 0
+ 490 0108 1AB0     		add	sp, sp, #104
+ 491              		.cfi_def_cfa_offset 16
+ 492              		@ sp needed
+ 493 010a 70BD     		pop	{r4, r5, r6, pc}
+ 494              	.L38:
+ 495              		.align	2
+ 496              	.L37:
+ 497 010c B0000000 		.word	.LC7
+ 498 0110 00000000 		.word	.LANCHOR0
+ 499 0114 B8000000 		.word	.LC8
+ 500 0118 EC000000 		.word	.LC9
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 13
+
+
+ 501 011c 08010000 		.word	.LC10
+ 502 0120 10010000 		.word	.LC11
+ 503 0124 28010000 		.word	.LC12
+ 504 0128 40010000 		.word	.LC13
+ 505 012c 48010000 		.word	.LC14
+ 506 0130 50010000 		.word	.LC15
+ 507 0134 60010000 		.word	.LC16
+ 508 0138 44000000 		.word	.LC2
+ 509 013c B7600BB6 		.word	-1240768329
+ 510 0140 64010000 		.word	.LC17
+ 511              		.cfi_endproc
+ 512              	.LFE67:
+ 513              		.size	handleCommand, .-handleCommand
+ 514              		.section	.text.main,"ax",%progbits
+ 515              		.align	2
+ 516              		.global	main
+ 517              		.thumb
+ 518              		.thumb_func
+ 519              		.type	main, %function
+ 520              	main:
+ 521              	.LFB68:
+ 183:main.c        **** 
+ 184:main.c        **** int main(void)
+ 185:main.c        **** {
+ 522              		.loc 1 185 0
+ 523              		.cfi_startproc
+ 524              		@ args = 0, pretend = 0, frame = 48
+ 525              		@ frame_needed = 0, uses_anonymous_args = 0
+ 526 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 527              		.cfi_def_cfa_offset 36
+ 528              		.cfi_offset 4, -36
+ 529              		.cfi_offset 5, -32
+ 530              		.cfi_offset 6, -28
+ 531              		.cfi_offset 7, -24
+ 532              		.cfi_offset 8, -20
+ 533              		.cfi_offset 9, -16
+ 534              		.cfi_offset 10, -12
+ 535              		.cfi_offset 11, -8
+ 536              		.cfi_offset 14, -4
+ 537 0004 8DB0     		sub	sp, sp, #52
+ 538              		.cfi_def_cfa_offset 88
+ 539              	.LVL63:
+ 186:main.c        ****     uint32 lastTickMs = 0u;
+ 187:main.c        ****     uint32 buttonChangedMs = 0u;
+ 188:main.c        ****     uint32 nowMs;
+ 189:main.c        ****     uint8 lastReading;
+ 190:main.c        ****     uint8 stableButton;
+ 191:main.c        ****     uint8 reading;
+ 192:main.c        ****     uint8 autoMode = 0u;
+ 193:main.c        ****     uint8 currentStep = 0u;
+ 194:main.c        ****     uint32 stepStartedMs = 0u;
+ 195:main.c        ****     uint8 ch;
+ 196:main.c        ****     
+ 197:main.c        ****     char command[32];
+ 198:main.c        ****     uint8 commandLength = 0u;
+ 199:main.c        ****     uint8 commandTooLong = 0u;
+ 200:main.c        **** 
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 14
+
+
+ 201:main.c        ****     UART_Start();
+ 540              		.loc 1 201 0
+ 541 0006 FFF7FEFF 		bl	UART_Start
+ 542              	.LVL64:
+ 202:main.c        ****     isr_Timer_ms_StartEx(TimerTickHandler);
+ 543              		.loc 1 202 0
+ 544 000a 4F48     		ldr	r0, .L56
+ 545 000c FFF7FEFF 		bl	isr_Timer_ms_StartEx
+ 546              	.LVL65:
+ 203:main.c        ****     CyGlobalIntEnable;
+ 547              		.loc 1 203 0
+ 548              		.syntax unified
+ 549              	@ 203 "main.c" 1
+ 550 0010 62B6     		CPSIE   i
+ 551              	@ 0 "" 2
+ 204:main.c        ****     Timer_ms_Start();
+ 552              		.loc 1 204 0
+ 553              		.thumb
+ 554              		.syntax unified
+ 555 0012 FFF7FEFF 		bl	Timer_ms_Start
+ 556              	.LVL66:
+ 205:main.c        ****     PWM_Servo_Start();
+ 557              		.loc 1 205 0
+ 558 0016 FFF7FEFF 		bl	PWM_Servo_Start
+ 559              	.LVL67:
+ 206:main.c        **** 
+ 207:main.c        ****     lastReading = Pin_Button_Read();
+ 560              		.loc 1 207 0
+ 561 001a FFF7FEFF 		bl	Pin_Button_Read
+ 562              	.LVL68:
+ 563 001e 0746     		mov	r7, r0
+ 564              	.LVL69:
+ 208:main.c        ****     stableButton = lastReading;
+ 209:main.c        **** 
+ 210:main.c        ****     UART_PutString("SERVO V2 READY\r\nMODE MANUAL\r\n");
+ 565              		.loc 1 210 0
+ 566 0020 4A48     		ldr	r0, .L56+4
+ 567 0022 FFF7FEFF 		bl	UART_PutString
+ 568              	.LVL70:
+ 208:main.c        ****     stableButton = lastReading;
+ 569              		.loc 1 208 0
+ 570 0026 B946     		mov	r9, r7
+ 199:main.c        **** 
+ 571              		.loc 1 199 0
+ 572 0028 0023     		movs	r3, #0
+ 573 002a 0193     		str	r3, [sp, #4]
+ 198:main.c        ****     uint8 commandTooLong = 0u;
+ 574              		.loc 1 198 0
+ 575 002c 0293     		str	r3, [sp, #8]
+ 194:main.c        ****     uint8 ch;
+ 576              		.loc 1 194 0
+ 577 002e 0393     		str	r3, [sp, #12]
+ 193:main.c        ****     uint32 stepStartedMs = 0u;
+ 578              		.loc 1 193 0
+ 579 0030 1E46     		mov	r6, r3
+ 192:main.c        ****     uint8 currentStep = 0u;
+ 580              		.loc 1 192 0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 15
+
+
+ 581 0032 9846     		mov	r8, r3
+ 187:main.c        ****     uint32 nowMs;
+ 582              		.loc 1 187 0
+ 583 0034 9B46     		mov	fp, r3
+ 186:main.c        ****     uint32 buttonChangedMs = 0u;
+ 584              		.loc 1 186 0
+ 585 0036 9A46     		mov	r10, r3
+ 586 0038 01E0     		b	.L40
+ 587              	.LVL71:
+ 588              	.L54:
+ 211:main.c        **** 
+ 212:main.c        ****     for (;;)
+ 213:main.c        ****     {
+ 214:main.c        ****         nowMs = elapsedMs;
+ 215:main.c        ****         reading = Pin_Button_Read();
+ 216:main.c        **** 
+ 217:main.c        ****         /* Запам'ятовуємо час кожної зміни сигналу кнопки. 
+ 218:main.c        ****         if (reading != lastReading)
+ 219:main.c        ****         {
+ 220:main.c        ****             lastReading = reading;
+ 221:main.c        ****             buttonChangedMs = nowMs;
+ 222:main.c        ****         }
+ 223:main.c        **** 
+ 224:main.c        ****         /* Приймаємо новий стан після 30 мс стабільного сиг�
+ 225:main.c        ****         if (reading != stableButton &&
+ 226:main.c        ****             nowMs - buttonChangedMs >= DEBOUNCE_MS)
+ 227:main.c        ****         {
+ 228:main.c        ****             stableButton = reading;
+ 229:main.c        **** 
+ 230:main.c        ****             if (stableButton == 0u)
+ 231:main.c        ****             {
+ 232:main.c        ****                 if (autoMode)
+ 233:main.c        ****                 {
+ 234:main.c        ****                     autoMode = 0u;
+ 235:main.c        ****                     UART_PutString("STOP\r\nMODE MANUAL\r\n");
+ 236:main.c        ****                 }
+ 237:main.c        ****                 else if (stepCount == 0u)
+ 238:main.c        ****                 {
+ 239:main.c        ****                     UART_PutString("ERR: sequence is empty\r\n");
+ 240:main.c        ****                 }
+ 241:main.c        ****                 else
+ 242:main.c        ****                 {
+ 243:main.c        ****                     currentStep = 0u;
+ 244:main.c        ****                     autoMode = 1u;
+ 245:main.c        ****                     UART_PutString("MODE AUTO\r\n");
+ 246:main.c        ****                     stepStartedMs = startStep(currentStep);
+ 247:main.c        ****                 }
+ 248:main.c        ****             }
+ 249:main.c        ****         }
+ 250:main.c        **** 
+ 251:main.c        ****         if (nowMs - lastTickMs >= 1000u)
+ 252:main.c        ****         {
+ 253:main.c        ****             lastTickMs = nowMs;
+ 254:main.c        ****             UART_PutString("TICK\r\n");
+ 255:main.c        ****         }
+ 256:main.c        ****         
+ 257:main.c        ****         if (autoMode &&
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 16
+
+
+ 258:main.c        ****             (elapsedMs - stepStartedMs >= steps[currentStep].holdMs))
+ 259:main.c        ****         {
+ 260:main.c        ****             currentStep++;
+ 261:main.c        **** 
+ 262:main.c        ****             if (currentStep < stepCount)
+ 263:main.c        ****             {
+ 264:main.c        ****                 stepStartedMs = startStep(currentStep);
+ 265:main.c        ****             }
+ 266:main.c        ****             else
+ 267:main.c        ****             {
+ 268:main.c        ****                 autoMode = 0u;
+ 269:main.c        ****                 UART_PutString("DONE\r\nMODE MANUAL\r\n");
+ 270:main.c        ****             }
+ 271:main.c        ****         }
+ 272:main.c        **** 
+ 273:main.c        ****         ch = UART_GetChar();
+ 274:main.c        **** 
+ 275:main.c        ****         if (ch == '\r' || ch == '\n')
+ 276:main.c        ****         {
+ 277:main.c        ****             if (commandTooLong)
+ 278:main.c        ****             {
+ 279:main.c        ****                 UART_PutString("ERR: command too long\r\n");
+ 280:main.c        ****             }
+ 281:main.c        ****             else if (commandLength > 0u)
+ 282:main.c        ****             {
+ 283:main.c        ****                 command[commandLength] = '\0';
+ 284:main.c        ****                 handleCommand(command, autoMode, currentStep);
+ 285:main.c        ****             }
+ 286:main.c        **** 
+ 287:main.c        ****             commandLength = 0u;
+ 288:main.c        ****             commandTooLong = 0u;
+ 289:main.c        ****         }
+ 290:main.c        ****         else if (ch != 0u && !commandTooLong)
+ 291:main.c        ****         {
+ 292:main.c        ****             if (commandLength < sizeof(command) - 1u)
+ 293:main.c        ****             {
+ 294:main.c        ****                 command[commandLength++] = (char)ch;
+ 295:main.c        ****             }
+ 296:main.c        ****             else
+ 297:main.c        ****             {
+ 298:main.c        ****                 commandTooLong = 1u;
+ 589              		.loc 1 298 0
+ 590 003a 0123     		movs	r3, #1
+ 591 003c 0193     		str	r3, [sp, #4]
+ 592              	.LVL72:
+ 593              	.L40:
+ 214:main.c        ****         reading = Pin_Button_Read();
+ 594              		.loc 1 214 0
+ 595 003e 444B     		ldr	r3, .L56+8
+ 596 0040 1D68     		ldr	r5, [r3]
+ 597              	.LVL73:
+ 215:main.c        **** 
+ 598              		.loc 1 215 0
+ 599 0042 FFF7FEFF 		bl	Pin_Button_Read
+ 600              	.LVL74:
+ 601 0046 0446     		mov	r4, r0
+ 602              	.LVL75:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 17
+
+
+ 218:main.c        ****         {
+ 603              		.loc 1 218 0
+ 604 0048 8742     		cmp	r7, r0
+ 605 004a 01D0     		beq	.L41
+ 220:main.c        ****             buttonChangedMs = nowMs;
+ 606              		.loc 1 220 0
+ 607 004c 0746     		mov	r7, r0
+ 608              	.LVL76:
+ 221:main.c        ****         }
+ 609              		.loc 1 221 0
+ 610 004e AB46     		mov	fp, r5
+ 611              	.LVL77:
+ 612              	.L41:
+ 225:main.c        ****             nowMs - buttonChangedMs >= DEBOUNCE_MS)
+ 613              		.loc 1 225 0
+ 614 0050 A145     		cmp	r9, r4
+ 615 0052 24D0     		beq	.L42
+ 226:main.c        ****         {
+ 616              		.loc 1 226 0 discriminator 1
+ 617 0054 CBEB0503 		rsb	r3, fp, r5
+ 225:main.c        ****             nowMs - buttonChangedMs >= DEBOUNCE_MS)
+ 618              		.loc 1 225 0 discriminator 1
+ 619 0058 1D2B     		cmp	r3, #29
+ 620 005a 20D9     		bls	.L42
+ 621              	.LVL78:
+ 230:main.c        ****             {
+ 622              		.loc 1 230 0
+ 623 005c F4B9     		cbnz	r4, .L53
+ 232:main.c        ****                 {
+ 624              		.loc 1 232 0
+ 625 005e B8F1000F 		cmp	r8, #0
+ 626 0062 06D0     		beq	.L43
+ 627              	.LVL79:
+ 235:main.c        ****                 }
+ 628              		.loc 1 235 0
+ 629 0064 3B48     		ldr	r0, .L56+12
+ 630              	.LVL80:
+ 631 0066 FFF7FEFF 		bl	UART_PutString
+ 632              	.LVL81:
+ 228:main.c        **** 
+ 633              		.loc 1 228 0
+ 634 006a A146     		mov	r9, r4
+ 234:main.c        ****                     UART_PutString("STOP\r\nMODE MANUAL\r\n");
+ 635              		.loc 1 234 0
+ 636 006c 4FF00008 		mov	r8, #0
+ 637 0070 15E0     		b	.L42
+ 638              	.LVL82:
+ 639              	.L43:
+ 237:main.c        ****                 {
+ 640              		.loc 1 237 0
+ 641 0072 374B     		ldr	r3, .L56+8
+ 642 0074 93F82C30 		ldrb	r3, [r3, #44]	@ zero_extendqisi2
+ 643 0078 23B9     		cbnz	r3, .L44
+ 239:main.c        ****                 }
+ 644              		.loc 1 239 0
+ 645 007a 3748     		ldr	r0, .L56+16
+ 646              	.LVL83:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 18
+
+
+ 647 007c FFF7FEFF 		bl	UART_PutString
+ 648              	.LVL84:
+ 228:main.c        **** 
+ 649              		.loc 1 228 0
+ 650 0080 A146     		mov	r9, r4
+ 651 0082 0CE0     		b	.L42
+ 652              	.LVL85:
+ 653              	.L44:
+ 245:main.c        ****                     stepStartedMs = startStep(currentStep);
+ 654              		.loc 1 245 0
+ 655 0084 3548     		ldr	r0, .L56+20
+ 656              	.LVL86:
+ 657 0086 FFF7FEFF 		bl	UART_PutString
+ 658              	.LVL87:
+ 246:main.c        ****                 }
+ 659              		.loc 1 246 0
+ 660 008a 0020     		movs	r0, #0
+ 661 008c FFF7FEFF 		bl	startStep
+ 662              	.LVL88:
+ 663 0090 0390     		str	r0, [sp, #12]
+ 664              	.LVL89:
+ 228:main.c        **** 
+ 665              		.loc 1 228 0
+ 666 0092 A146     		mov	r9, r4
+ 243:main.c        ****                     autoMode = 1u;
+ 667              		.loc 1 243 0
+ 668 0094 0026     		movs	r6, #0
+ 244:main.c        ****                     UART_PutString("MODE AUTO\r\n");
+ 669              		.loc 1 244 0
+ 670 0096 4FF00108 		mov	r8, #1
+ 671 009a 00E0     		b	.L42
+ 672              	.LVL90:
+ 673              	.L53:
+ 228:main.c        **** 
+ 674              		.loc 1 228 0
+ 675 009c A146     		mov	r9, r4
+ 676              	.LVL91:
+ 677              	.L42:
+ 251:main.c        ****         {
+ 678              		.loc 1 251 0
+ 679 009e CAEB0503 		rsb	r3, r10, r5
+ 680 00a2 B3F57A7F 		cmp	r3, #1000
+ 681 00a6 03D3     		bcc	.L45
+ 682              	.LVL92:
+ 254:main.c        ****         }
+ 683              		.loc 1 254 0
+ 684 00a8 2D48     		ldr	r0, .L56+24
+ 685 00aa FFF7FEFF 		bl	UART_PutString
+ 686              	.LVL93:
+ 253:main.c        ****             UART_PutString("TICK\r\n");
+ 687              		.loc 1 253 0
+ 688 00ae AA46     		mov	r10, r5
+ 689              	.LVL94:
+ 690              	.L45:
+ 257:main.c        ****             (elapsedMs - stepStartedMs >= steps[currentStep].holdMs))
+ 691              		.loc 1 257 0
+ 692 00b0 B8F1000F 		cmp	r8, #0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 19
+
+
+ 693 00b4 19D0     		beq	.L46
+ 258:main.c        ****         {
+ 694              		.loc 1 258 0 discriminator 1
+ 695 00b6 264B     		ldr	r3, .L56+8
+ 696 00b8 1A68     		ldr	r2, [r3]
+ 697 00ba 0399     		ldr	r1, [sp, #12]
+ 698 00bc 521A     		subs	r2, r2, r1
+ 699 00be 03EBC603 		add	r3, r3, r6, lsl #3
+ 700 00c2 9B68     		ldr	r3, [r3, #8]
+ 257:main.c        ****             (elapsedMs - stepStartedMs >= steps[currentStep].holdMs))
+ 701              		.loc 1 257 0 discriminator 1
+ 702 00c4 9A42     		cmp	r2, r3
+ 703 00c6 10D3     		bcc	.L46
+ 260:main.c        **** 
+ 704              		.loc 1 260 0
+ 705 00c8 0136     		adds	r6, r6, #1
+ 706              	.LVL95:
+ 707 00ca F6B2     		uxtb	r6, r6
+ 708              	.LVL96:
+ 262:main.c        ****             {
+ 709              		.loc 1 262 0
+ 710 00cc 204B     		ldr	r3, .L56+8
+ 711 00ce 93F82C30 		ldrb	r3, [r3, #44]	@ zero_extendqisi2
+ 712 00d2 9E42     		cmp	r6, r3
+ 713 00d4 04D2     		bcs	.L47
+ 264:main.c        ****             }
+ 714              		.loc 1 264 0
+ 715 00d6 3046     		mov	r0, r6
+ 716 00d8 FFF7FEFF 		bl	startStep
+ 717              	.LVL97:
+ 718 00dc 0390     		str	r0, [sp, #12]
+ 719              	.LVL98:
+ 720 00de 04E0     		b	.L46
+ 721              	.LVL99:
+ 722              	.L47:
+ 269:main.c        ****             }
+ 723              		.loc 1 269 0
+ 724 00e0 2048     		ldr	r0, .L56+28
+ 725 00e2 FFF7FEFF 		bl	UART_PutString
+ 726              	.LVL100:
+ 268:main.c        ****                 UART_PutString("DONE\r\nMODE MANUAL\r\n");
+ 727              		.loc 1 268 0
+ 728 00e6 4FF00008 		mov	r8, #0
+ 729              	.LVL101:
+ 730              	.L46:
+ 273:main.c        **** 
+ 731              		.loc 1 273 0
+ 732 00ea FFF7FEFF 		bl	UART_GetChar
+ 733              	.LVL102:
+ 275:main.c        ****         {
+ 734              		.loc 1 275 0
+ 735 00ee 0D28     		cmp	r0, #13
+ 736 00f0 01D0     		beq	.L48
+ 275:main.c        ****         {
+ 737              		.loc 1 275 0 is_stmt 0 discriminator 1
+ 738 00f2 0A28     		cmp	r0, #10
+ 739 00f4 17D1     		bne	.L49
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 20
+
+
+ 740              	.L48:
+ 277:main.c        ****             {
+ 741              		.loc 1 277 0 is_stmt 1
+ 742 00f6 019B     		ldr	r3, [sp, #4]
+ 743 00f8 33B1     		cbz	r3, .L50
+ 279:main.c        ****             }
+ 744              		.loc 1 279 0
+ 745 00fa 1B48     		ldr	r0, .L56+32
+ 746              	.LVL103:
+ 747 00fc FFF7FEFF 		bl	UART_PutString
+ 748              	.LVL104:
+ 288:main.c        ****         }
+ 749              		.loc 1 288 0
+ 750 0100 0023     		movs	r3, #0
+ 751 0102 0193     		str	r3, [sp, #4]
+ 752              	.LVL105:
+ 287:main.c        ****             commandTooLong = 0u;
+ 753              		.loc 1 287 0
+ 754 0104 0293     		str	r3, [sp, #8]
+ 755              	.LVL106:
+ 756 0106 9AE7     		b	.L40
+ 757              	.LVL107:
+ 758              	.L50:
+ 281:main.c        ****             {
+ 759              		.loc 1 281 0
+ 760 0108 029B     		ldr	r3, [sp, #8]
+ 761 010a 002B     		cmp	r3, #0
+ 762 010c 97D0     		beq	.L40
+ 283:main.c        ****                 handleCommand(command, autoMode, currentStep);
+ 763              		.loc 1 283 0
+ 764 010e 0CAA     		add	r2, sp, #48
+ 765 0110 1344     		add	r3, r3, r2
+ 766 0112 0024     		movs	r4, #0
+ 767 0114 03F8204C 		strb	r4, [r3, #-32]
+ 284:main.c        ****             }
+ 768              		.loc 1 284 0
+ 769 0118 3246     		mov	r2, r6
+ 770 011a 4146     		mov	r1, r8
+ 771 011c 04A8     		add	r0, sp, #16
+ 772              	.LVL108:
+ 773 011e FFF7FEFF 		bl	handleCommand
+ 774              	.LVL109:
+ 287:main.c        ****             commandTooLong = 0u;
+ 775              		.loc 1 287 0
+ 776 0122 0294     		str	r4, [sp, #8]
+ 777              	.LVL110:
+ 778 0124 8BE7     		b	.L40
+ 779              	.LVL111:
+ 780              	.L49:
+ 290:main.c        ****         {
+ 781              		.loc 1 290 0
+ 782 0126 0028     		cmp	r0, #0
+ 783 0128 89D0     		beq	.L40
+ 290:main.c        ****         {
+ 784              		.loc 1 290 0 is_stmt 0 discriminator 1
+ 785 012a 019B     		ldr	r3, [sp, #4]
+ 786 012c 002B     		cmp	r3, #0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 21
+
+
+ 787 012e 86D1     		bne	.L40
+ 292:main.c        ****             {
+ 788              		.loc 1 292 0 is_stmt 1
+ 789 0130 029A     		ldr	r2, [sp, #8]
+ 790 0132 1346     		mov	r3, r2
+ 791 0134 1E2A     		cmp	r2, #30
+ 792 0136 80D8     		bhi	.L54
+ 294:main.c        ****             }
+ 793              		.loc 1 294 0
+ 794 0138 0133     		adds	r3, r3, #1
+ 795              	.LVL112:
+ 796 013a 0CA9     		add	r1, sp, #48
+ 797 013c 8A18     		adds	r2, r1, r2
+ 798 013e 02F8200C 		strb	r0, [r2, #-32]
+ 799 0142 DBB2     		uxtb	r3, r3
+ 800 0144 0293     		str	r3, [sp, #8]
+ 801 0146 7AE7     		b	.L40
+ 802              	.L57:
+ 803              		.align	2
+ 804              	.L56:
+ 805 0148 00000000 		.word	TimerTickHandler
+ 806 014c 6C010000 		.word	.LC18
+ 807 0150 00000000 		.word	.LANCHOR0
+ 808 0154 8C010000 		.word	.LC19
+ 809 0158 A0010000 		.word	.LC20
+ 810 015c BC010000 		.word	.LC21
+ 811 0160 C8010000 		.word	.LC22
+ 812 0164 D0010000 		.word	.LC23
+ 813 0168 E4010000 		.word	.LC24
+ 814              		.cfi_endproc
+ 815              	.LFE68:
+ 816              		.size	main, .-main
+ 817              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 818              		.align	2
+ 819              	.LC0:
+ 820 0000 53544550 		.ascii	"STEP %u/%u ANGLE %u HOLD %lu ms\015\012\000"
+ 820      2025752F 
+ 820      25752041 
+ 820      4E474C45 
+ 820      20257520 
+ 821 0022 0000     		.space	2
+ 822              	.LC1:
+ 823 0024 4552523A 		.ascii	"ERR: use ADD angle hold_ms\015\012\000"
+ 823      20757365 
+ 823      20414444 
+ 823      20616E67 
+ 823      6C652068 
+ 824 0041 000000   		.space	3
+ 825              	.LC2:
+ 826 0044 4552523A 		.ascii	"ERR: angle must be 0..180\015\012\000"
+ 826      20616E67 
+ 826      6C65206D 
+ 826      75737420 
+ 826      62652030 
+ 827              	.LC3:
+ 828 0060 4552523A 		.ascii	"ERR: hold must be 1..60000 ms\015\012\000"
+ 828      20686F6C 
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 22
+
+
+ 828      64206D75 
+ 828      73742062 
+ 828      6520312E 
+ 829              	.LC4:
+ 830 0080 4552523A 		.ascii	"ERR: sequence is full\015\012\000"
+ 830      20736571 
+ 830      75656E63 
+ 830      65206973 
+ 830      2066756C 
+ 831              	.LC5:
+ 832 0098 4F4B3A20 		.ascii	"OK: step \000"
+ 832      73746570 
+ 832      2000
+ 833 00a2 0000     		.space	2
+ 834              	.LC6:
+ 835 00a4 2F352061 		.ascii	"/5 added\015\012\000"
+ 835      64646564 
+ 835      0D0A00
+ 836 00af 00       		.space	1
+ 837              	.LC7:
+ 838 00b0 53544154 		.ascii	"STATUS\000"
+ 838      555300
+ 839 00b7 00       		.space	1
+ 840              	.LC8:
+ 841 00b8 4D4F4445 		.ascii	"MODE AUTO | STEP %u/%u | ANGLE %u | HOLD %lu ms\015"
+ 841      20415554 
+ 841      4F207C20 
+ 841      53544550 
+ 841      2025752F 
+ 842 00e8 0A00     		.ascii	"\012\000"
+ 843 00ea 0000     		.space	2
+ 844              	.LC9:
+ 845 00ec 4D4F4445 		.ascii	"MODE MANUAL | STEPS %u/5\015\012\000"
+ 845      204D414E 
+ 845      55414C20 
+ 845      7C205354 
+ 845      45505320 
+ 846 0107 00       		.space	1
+ 847              	.LC10:
+ 848 0108 434C4541 		.ascii	"CLEAR\000"
+ 848      5200
+ 849 010e 0000     		.space	2
+ 850              	.LC11:
+ 851 0110 4552523A 		.ascii	"ERR: switch to MANUAL\015\012\000"
+ 851      20737769 
+ 851      74636820 
+ 851      746F204D 
+ 851      414E5541 
+ 852              	.LC12:
+ 853 0128 4F4B3A20 		.ascii	"OK: sequence cleared\015\012\000"
+ 853      73657175 
+ 853      656E6365 
+ 853      20636C65 
+ 853      61726564 
+ 854 013f 00       		.space	1
+ 855              	.LC13:
+ 856 0140 41444420 		.ascii	"ADD \000"
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 23
+
+
+ 856      00
+ 857 0145 000000   		.space	3
+ 858              	.LC14:
+ 859 0148 53455420 		.ascii	"SET \000"
+ 859      00
+ 860 014d 000000   		.space	3
+ 861              	.LC15:
+ 862 0150 4552523A 		.ascii	"ERR: received [\000"
+ 862      20726563 
+ 862      65697665 
+ 862      64205B00 
+ 863              	.LC16:
+ 864 0160 5D0D0A00 		.ascii	"]\015\012\000"
+ 865              	.LC17:
+ 866 0164 4F4B0D0A 		.ascii	"OK\015\012\000"
+ 866      00
+ 867 0169 000000   		.space	3
+ 868              	.LC18:
+ 869 016c 53455256 		.ascii	"SERVO V2 READY\015\012MODE MANUAL\015\012\000"
+ 869      4F205632 
+ 869      20524541 
+ 869      44590D0A 
+ 869      4D4F4445 
+ 870 018a 0000     		.space	2
+ 871              	.LC19:
+ 872 018c 53544F50 		.ascii	"STOP\015\012MODE MANUAL\015\012\000"
+ 872      0D0A4D4F 
+ 872      4445204D 
+ 872      414E5541 
+ 872      4C0D0A00 
+ 873              	.LC20:
+ 874 01a0 4552523A 		.ascii	"ERR: sequence is empty\015\012\000"
+ 874      20736571 
+ 874      75656E63 
+ 874      65206973 
+ 874      20656D70 
+ 875 01b9 000000   		.space	3
+ 876              	.LC21:
+ 877 01bc 4D4F4445 		.ascii	"MODE AUTO\015\012\000"
+ 877      20415554 
+ 877      4F0D0A00 
+ 878              	.LC22:
+ 879 01c8 5449434B 		.ascii	"TICK\015\012\000"
+ 879      0D0A00
+ 880 01cf 00       		.space	1
+ 881              	.LC23:
+ 882 01d0 444F4E45 		.ascii	"DONE\015\012MODE MANUAL\015\012\000"
+ 882      0D0A4D4F 
+ 882      4445204D 
+ 882      414E5541 
+ 882      4C0D0A00 
+ 883              	.LC24:
+ 884 01e4 4552523A 		.ascii	"ERR: command too long\015\012\000"
+ 884      20636F6D 
+ 884      6D616E64 
+ 884      20746F6F 
+ 884      206C6F6E 
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 24
+
+
+ 885              		.bss
+ 886              		.align	2
+ 887              		.set	.LANCHOR0,. + 0
+ 888              		.type	elapsedMs, %object
+ 889              		.size	elapsedMs, 4
+ 890              	elapsedMs:
+ 891 0000 00000000 		.space	4
+ 892              		.type	steps, %object
+ 893              		.size	steps, 40
+ 894              	steps:
+ 895 0004 00000000 		.space	40
+ 895      00000000 
+ 895      00000000 
+ 895      00000000 
+ 895      00000000 
+ 896              		.type	stepCount, %object
+ 897              		.size	stepCount, 1
+ 898              	stepCount:
+ 899 002c 00       		.space	1
+ 900              		.text
+ 901              	.Letext0:
+ 902              		.file 2 "e:\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.1\\arm-none-eabi\\inc
+ 903              		.file 3 "e:\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.1\\arm-none-eabi\\inc
+ 904              		.file 4 "Generated_Source\\PSoC5/cytypes.h"
+ 905              		.file 5 "Generated_Source\\PSoC5/Timer_ms.h"
+ 906              		.file 6 "Generated_Source\\PSoC5/PWM_Servo.h"
+ 907              		.file 7 "e:\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.1\\arm-none-eabi\\inc
+ 908              		.file 8 "Generated_Source\\PSoC5/UART.h"
+ 909              		.file 9 "e:\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.1\\arm-none-eabi\\inc
+ 910              		.file 10 "e:\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.1\\arm-none-eabi\\in
+ 911              		.file 11 "Generated_Source\\PSoC5/isr_Timer_ms.h"
+ 912              		.file 12 "Generated_Source\\PSoC5/Pin_Button.h"
+ 913              		.file 13 "Generated_Source\\PSoC5/core_cm3.h"
+ 914              		.section	.debug_info,"",%progbits
+ 915              	.Ldebug_info0:
+ 916 0000 01090000 		.4byte	0x901
+ 917 0004 0400     		.2byte	0x4
+ 918 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 919 000a 04       		.byte	0x4
+ 920 000b 01       		.uleb128 0x1
+ 921 000c DE020000 		.4byte	.LASF61
+ 922 0010 0C       		.byte	0xc
+ 923 0011 6A020000 		.4byte	.LASF62
+ 924 0015 CA000000 		.4byte	.LASF63
+ 925 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 926 001d 00000000 		.4byte	0
+ 927 0021 00000000 		.4byte	.Ldebug_line0
+ 928 0025 02       		.uleb128 0x2
+ 929 0026 08       		.byte	0x8
+ 930 0027 07       		.byte	0x7
+ 931 0028 A2010000 		.4byte	.LASF0
+ 932 002c 02       		.uleb128 0x2
+ 933 002d 04       		.byte	0x4
+ 934 002e 07       		.byte	0x7
+ 935 002f B9010000 		.4byte	.LASF1
+ 936 0033 03       		.uleb128 0x3
+ 937 0034 04       		.byte	0x4
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 25
+
+
+ 938 0035 05       		.byte	0x5
+ 939 0036 696E7400 		.ascii	"int\000"
+ 940 003a 02       		.uleb128 0x2
+ 941 003b 01       		.byte	0x1
+ 942 003c 06       		.byte	0x6
+ 943 003d 00010000 		.4byte	.LASF2
+ 944 0041 02       		.uleb128 0x2
+ 945 0042 01       		.byte	0x1
+ 946 0043 08       		.byte	0x8
+ 947 0044 77010000 		.4byte	.LASF3
+ 948 0048 02       		.uleb128 0x2
+ 949 0049 02       		.byte	0x2
+ 950 004a 05       		.byte	0x5
+ 951 004b 34000000 		.4byte	.LASF4
+ 952 004f 02       		.uleb128 0x2
+ 953 0050 02       		.byte	0x2
+ 954 0051 07       		.byte	0x7
+ 955 0052 32020000 		.4byte	.LASF5
+ 956 0056 04       		.uleb128 0x4
+ 957 0057 9A020000 		.4byte	.LASF9
+ 958 005b 02       		.byte	0x2
+ 959 005c 3F       		.byte	0x3f
+ 960 005d 61000000 		.4byte	0x61
+ 961 0061 02       		.uleb128 0x2
+ 962 0062 04       		.byte	0x4
+ 963 0063 05       		.byte	0x5
+ 964 0064 29010000 		.4byte	.LASF6
+ 965 0068 02       		.uleb128 0x2
+ 966 0069 04       		.byte	0x4
+ 967 006a 07       		.byte	0x7
+ 968 006b 32010000 		.4byte	.LASF7
+ 969 006f 02       		.uleb128 0x2
+ 970 0070 08       		.byte	0x8
+ 971 0071 05       		.byte	0x5
+ 972 0072 12010000 		.4byte	.LASF8
+ 973 0076 04       		.uleb128 0x4
+ 974 0077 2A020000 		.4byte	.LASF10
+ 975 007b 03       		.byte	0x3
+ 976 007c 2C       		.byte	0x2c
+ 977 007d 56000000 		.4byte	0x56
+ 978 0081 05       		.uleb128 0x5
+ 979 0082 BA000000 		.4byte	.LASF11
+ 980 0086 04       		.byte	0x4
+ 981 0087 E901     		.2byte	0x1e9
+ 982 0089 41000000 		.4byte	0x41
+ 983 008d 05       		.uleb128 0x5
+ 984 008e AD000000 		.4byte	.LASF12
+ 985 0092 04       		.byte	0x4
+ 986 0093 EA01     		.2byte	0x1ea
+ 987 0095 4F000000 		.4byte	0x4f
+ 988 0099 05       		.uleb128 0x5
+ 989 009a 63020000 		.4byte	.LASF13
+ 990 009e 04       		.byte	0x4
+ 991 009f EB01     		.2byte	0x1eb
+ 992 00a1 68000000 		.4byte	0x68
+ 993 00a5 02       		.uleb128 0x2
+ 994 00a6 04       		.byte	0x4
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 26
+
+
+ 995 00a7 04       		.byte	0x4
+ 996 00a8 0C010000 		.4byte	.LASF14
+ 997 00ac 02       		.uleb128 0x2
+ 998 00ad 08       		.byte	0x8
+ 999 00ae 04       		.byte	0x4
+ 1000 00af 79020000 		.4byte	.LASF15
+ 1001 00b3 02       		.uleb128 0x2
+ 1002 00b4 01       		.byte	0x1
+ 1003 00b5 08       		.byte	0x8
+ 1004 00b6 0B020000 		.4byte	.LASF16
+ 1005 00ba 06       		.uleb128 0x6
+ 1006 00bb 99000000 		.4byte	0x99
+ 1007 00bf 02       		.uleb128 0x2
+ 1008 00c0 08       		.byte	0x8
+ 1009 00c1 04       		.byte	0x4
+ 1010 00c2 6B010000 		.4byte	.LASF17
+ 1011 00c6 02       		.uleb128 0x2
+ 1012 00c7 04       		.byte	0x4
+ 1013 00c8 07       		.byte	0x7
+ 1014 00c9 3E000000 		.4byte	.LASF18
+ 1015 00cd 07       		.uleb128 0x7
+ 1016 00ce 04       		.byte	0x4
+ 1017 00cf B3000000 		.4byte	0xb3
+ 1018 00d3 07       		.uleb128 0x7
+ 1019 00d4 04       		.byte	0x4
+ 1020 00d5 D9000000 		.4byte	0xd9
+ 1021 00d9 08       		.uleb128 0x8
+ 1022 00da B3000000 		.4byte	0xb3
+ 1023 00de 09       		.uleb128 0x9
+ 1024 00df 08       		.byte	0x8
+ 1025 00e0 01       		.byte	0x1
+ 1026 00e1 13       		.byte	0x13
+ 1027 00e2 FF000000 		.4byte	0xff
+ 1028 00e6 0A       		.uleb128 0xa
+ 1029 00e7 BB020000 		.4byte	.LASF19
+ 1030 00eb 01       		.byte	0x1
+ 1031 00ec 15       		.byte	0x15
+ 1032 00ed 8D000000 		.4byte	0x8d
+ 1033 00f1 00       		.byte	0
+ 1034 00f2 0A       		.uleb128 0xa
+ 1035 00f3 84030000 		.4byte	.LASF20
+ 1036 00f7 01       		.byte	0x1
+ 1037 00f8 16       		.byte	0x16
+ 1038 00f9 99000000 		.4byte	0x99
+ 1039 00fd 04       		.byte	0x4
+ 1040 00fe 00       		.byte	0
+ 1041 00ff 04       		.uleb128 0x4
+ 1042 0100 90020000 		.4byte	.LASF21
+ 1043 0104 01       		.byte	0x1
+ 1044 0105 17       		.byte	0x17
+ 1045 0106 DE000000 		.4byte	0xde
+ 1046 010a 0B       		.uleb128 0xb
+ 1047 010b EC010000 		.4byte	.LASF64
+ 1048 010f 01       		.byte	0x1
+ 1049 0110 0A       		.byte	0xa
+ 1050 0111 00000000 		.4byte	.LFB64
+ 1051 0115 14000000 		.4byte	.LFE64-.LFB64
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 27
+
+
+ 1052 0119 01       		.uleb128 0x1
+ 1053 011a 9C       		.byte	0x9c
+ 1054 011b 29010000 		.4byte	0x129
+ 1055 011f 0C       		.uleb128 0xc
+ 1056 0120 06000000 		.4byte	.LVL0
+ 1057 0124 6A080000 		.4byte	0x86a
+ 1058 0128 00       		.byte	0
+ 1059 0129 0D       		.uleb128 0xd
+ 1060 012a 47000000 		.4byte	.LASF65
+ 1061 012e 01       		.byte	0x1
+ 1062 012f 1C       		.byte	0x1c
+ 1063 0130 99000000 		.4byte	0x99
+ 1064 0134 00000000 		.4byte	.LFB65
+ 1065 0138 68000000 		.4byte	.LFE65-.LFB65
+ 1066 013c 01       		.uleb128 0x1
+ 1067 013d 9C       		.byte	0x9c
+ 1068 013e 18020000 		.4byte	0x218
+ 1069 0142 0E       		.uleb128 0xe
+ 1070 0143 B4000000 		.4byte	.LASF25
+ 1071 0147 01       		.byte	0x1
+ 1072 0148 1C       		.byte	0x1c
+ 1073 0149 81000000 		.4byte	0x81
+ 1074 014d 00000000 		.4byte	.LLST0
+ 1075 0151 0F       		.uleb128 0xf
+ 1076 0152 71020000 		.4byte	.LASF22
+ 1077 0156 01       		.byte	0x1
+ 1078 0157 1E       		.byte	0x1e
+ 1079 0158 18020000 		.4byte	0x218
+ 1080 015c 03       		.uleb128 0x3
+ 1081 015d 91       		.byte	0x91
+ 1082 015e A87F     		.sleb128 -88
+ 1083 0160 10       		.uleb128 0x10
+ 1084 0161 BB020000 		.4byte	.LASF19
+ 1085 0165 01       		.byte	0x1
+ 1086 0166 1F       		.byte	0x1f
+ 1087 0167 8D000000 		.4byte	0x8d
+ 1088 016b 21000000 		.4byte	.LLST1
+ 1089 016f 10       		.uleb128 0x10
+ 1090 0170 FD010000 		.4byte	.LASF23
+ 1091 0174 01       		.byte	0x1
+ 1092 0175 20       		.byte	0x20
+ 1093 0176 8D000000 		.4byte	0x8d
+ 1094 017a 34000000 		.4byte	.LLST2
+ 1095 017e 10       		.uleb128 0x10
+ 1096 017f C0000000 		.4byte	.LASF24
+ 1097 0183 01       		.byte	0x1
+ 1098 0184 21       		.byte	0x21
+ 1099 0185 99000000 		.4byte	0x99
+ 1100 0189 88000000 		.4byte	.LLST3
+ 1101 018d 11       		.uleb128 0x11
+ 1102 018e 32000000 		.4byte	.LVL5
+ 1103 0192 75080000 		.4byte	0x875
+ 1104 0196 D5010000 		.4byte	0x1d5
+ 1105 019a 12       		.uleb128 0x12
+ 1106 019b 01       		.uleb128 0x1
+ 1107 019c 50       		.byte	0x50
+ 1108 019d 36       		.uleb128 0x36
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 28
+
+
+ 1109 019e 76       		.byte	0x76
+ 1110 019f 00       		.sleb128 0
+ 1111 01a0 0A       		.byte	0xa
+ 1112 01a1 E803     		.2byte	0x3e8
+ 1113 01a3 1E       		.byte	0x1e
+ 1114 01a4 76       		.byte	0x76
+ 1115 01a5 00       		.sleb128 0
+ 1116 01a6 0A       		.byte	0xa
+ 1117 01a7 E803     		.2byte	0x3e8
+ 1118 01a9 1E       		.byte	0x1e
+ 1119 01aa F7       		.byte	0xf7
+ 1120 01ab 33       		.uleb128 0x33
+ 1121 01ac F7       		.byte	0xf7
+ 1122 01ad 25       		.uleb128 0x25
+ 1123 01ae F4       		.byte	0xf4
+ 1124 01af 25       		.uleb128 0x25
+ 1125 01b0 08       		.byte	0x8
+ 1126 01b1 B7600BB6 		.8byte	0xffffffffb60b60b7
+ 1126      FFFFFFFF 
+ 1127 01b9 1E       		.byte	0x1e
+ 1128 01ba 08       		.byte	0x8
+ 1129 01bb 20       		.byte	0x20
+ 1130 01bc F7       		.byte	0xf7
+ 1131 01bd 25       		.uleb128 0x25
+ 1132 01be 25       		.byte	0x25
+ 1133 01bf F7       		.byte	0xf7
+ 1134 01c0 2C       		.uleb128 0x2c
+ 1135 01c1 22       		.byte	0x22
+ 1136 01c2 37       		.byte	0x37
+ 1137 01c3 26       		.byte	0x26
+ 1138 01c4 76       		.byte	0x76
+ 1139 01c5 00       		.sleb128 0
+ 1140 01c6 0A       		.byte	0xa
+ 1141 01c7 E803     		.2byte	0x3e8
+ 1142 01c9 1E       		.byte	0x1e
+ 1143 01ca 4F       		.byte	0x4f
+ 1144 01cb 26       		.byte	0x26
+ 1145 01cc 1C       		.byte	0x1c
+ 1146 01cd 0A       		.byte	0xa
+ 1147 01ce FFFF     		.2byte	0xffff
+ 1148 01d0 1A       		.byte	0x1a
+ 1149 01d1 23       		.byte	0x23
+ 1150 01d2 E807     		.uleb128 0x3e8
+ 1151 01d4 00       		.byte	0
+ 1152 01d5 11       		.uleb128 0x11
+ 1153 01d6 4E000000 		.4byte	.LVL7
+ 1154 01da 80080000 		.4byte	0x880
+ 1155 01de 06020000 		.4byte	0x206
+ 1156 01e2 12       		.uleb128 0x12
+ 1157 01e3 01       		.uleb128 0x1
+ 1158 01e4 50       		.byte	0x50
+ 1159 01e5 03       		.uleb128 0x3
+ 1160 01e6 91       		.byte	0x91
+ 1161 01e7 A87F     		.sleb128 -88
+ 1162 01e9 12       		.uleb128 0x12
+ 1163 01ea 01       		.uleb128 0x1
+ 1164 01eb 51       		.byte	0x51
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 29
+
+
+ 1165 01ec 02       		.uleb128 0x2
+ 1166 01ed 08       		.byte	0x8
+ 1167 01ee 40       		.byte	0x40
+ 1168 01ef 12       		.uleb128 0x12
+ 1169 01f0 01       		.uleb128 0x1
+ 1170 01f1 52       		.byte	0x52
+ 1171 01f2 05       		.uleb128 0x5
+ 1172 01f3 03       		.byte	0x3
+ 1173 01f4 00000000 		.4byte	.LC0
+ 1174 01f8 12       		.uleb128 0x12
+ 1175 01f9 01       		.uleb128 0x1
+ 1176 01fa 53       		.byte	0x53
+ 1177 01fb 02       		.uleb128 0x2
+ 1178 01fc 75       		.byte	0x75
+ 1179 01fd 01       		.sleb128 1
+ 1180 01fe 12       		.uleb128 0x12
+ 1181 01ff 02       		.uleb128 0x2
+ 1182 0200 7D       		.byte	0x7d
+ 1183 0201 04       		.sleb128 4
+ 1184 0202 02       		.uleb128 0x2
+ 1185 0203 76       		.byte	0x76
+ 1186 0204 00       		.sleb128 0
+ 1187 0205 00       		.byte	0
+ 1188 0206 13       		.uleb128 0x13
+ 1189 0207 54000000 		.4byte	.LVL8
+ 1190 020b 8B080000 		.4byte	0x88b
+ 1191 020f 12       		.uleb128 0x12
+ 1192 0210 01       		.uleb128 0x1
+ 1193 0211 50       		.byte	0x50
+ 1194 0212 03       		.uleb128 0x3
+ 1195 0213 91       		.byte	0x91
+ 1196 0214 A87F     		.sleb128 -88
+ 1197 0216 00       		.byte	0
+ 1198 0217 00       		.byte	0
+ 1199 0218 14       		.uleb128 0x14
+ 1200 0219 B3000000 		.4byte	0xb3
+ 1201 021d 28020000 		.4byte	0x228
+ 1202 0221 15       		.uleb128 0x15
+ 1203 0222 C6000000 		.4byte	0xc6
+ 1204 0226 3F       		.byte	0x3f
+ 1205 0227 00       		.byte	0
+ 1206 0228 16       		.uleb128 0x16
+ 1207 0229 0E000000 		.4byte	.LASF28
+ 1208 022d 01       		.byte	0x1
+ 1209 022e 31       		.byte	0x31
+ 1210 022f 00000000 		.4byte	.LFB66
+ 1211 0233 BC000000 		.4byte	.LFE66-.LFB66
+ 1212 0237 01       		.uleb128 0x1
+ 1213 0238 9C       		.byte	0x9c
+ 1214 0239 6C030000 		.4byte	0x36c
+ 1215 023d 0E       		.uleb128 0xe
+ 1216 023e 7A030000 		.4byte	.LASF26
+ 1217 0242 01       		.byte	0x1
+ 1218 0243 31       		.byte	0x31
+ 1219 0244 D3000000 		.4byte	0xd3
+ 1220 0248 A6000000 		.4byte	.LLST4
+ 1221 024c 17       		.uleb128 0x17
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 30
+
+
+ 1222 024d 656E6400 		.ascii	"end\000"
+ 1223 0251 01       		.byte	0x1
+ 1224 0252 33       		.byte	0x33
+ 1225 0253 CD000000 		.4byte	0xcd
+ 1226 0257 02       		.uleb128 0x2
+ 1227 0258 91       		.byte	0x91
+ 1228 0259 6C       		.sleb128 -20
+ 1229 025a 10       		.uleb128 0x10
+ 1230 025b 2B000000 		.4byte	.LASF27
+ 1231 025f 01       		.byte	0x1
+ 1232 0260 34       		.byte	0x34
+ 1233 0261 D3000000 		.4byte	0xd3
+ 1234 0265 D2000000 		.4byte	.LLST5
+ 1235 0269 10       		.uleb128 0x10
+ 1236 026a BB020000 		.4byte	.LASF19
+ 1237 026e 01       		.byte	0x1
+ 1238 026f 35       		.byte	0x35
+ 1239 0270 61000000 		.4byte	0x61
+ 1240 0274 E5000000 		.4byte	.LLST6
+ 1241 0278 10       		.uleb128 0x10
+ 1242 0279 84030000 		.4byte	.LASF20
+ 1243 027d 01       		.byte	0x1
+ 1244 027e 36       		.byte	0x36
+ 1245 027f 61000000 		.4byte	0x61
+ 1246 0283 03010000 		.4byte	.LLST7
+ 1247 0287 11       		.uleb128 0x11
+ 1248 0288 0E000000 		.4byte	.LVL11
+ 1249 028c 96080000 		.4byte	0x896
+ 1250 0290 A6020000 		.4byte	0x2a6
+ 1251 0294 12       		.uleb128 0x12
+ 1252 0295 01       		.uleb128 0x1
+ 1253 0296 50       		.byte	0x50
+ 1254 0297 02       		.uleb128 0x2
+ 1255 0298 74       		.byte	0x74
+ 1256 0299 00       		.sleb128 0
+ 1257 029a 12       		.uleb128 0x12
+ 1258 029b 01       		.uleb128 0x1
+ 1259 029c 51       		.byte	0x51
+ 1260 029d 02       		.uleb128 0x2
+ 1261 029e 91       		.byte	0x91
+ 1262 029f 6C       		.sleb128 -20
+ 1263 02a0 12       		.uleb128 0x12
+ 1264 02a1 01       		.uleb128 0x1
+ 1265 02a2 52       		.byte	0x52
+ 1266 02a3 01       		.uleb128 0x1
+ 1267 02a4 3A       		.byte	0x3a
+ 1268 02a5 00       		.byte	0
+ 1269 02a6 11       		.uleb128 0x11
+ 1270 02a7 22000000 		.4byte	.LVL14
+ 1271 02ab 8B080000 		.4byte	0x88b
+ 1272 02af BD020000 		.4byte	0x2bd
+ 1273 02b3 12       		.uleb128 0x12
+ 1274 02b4 01       		.uleb128 0x1
+ 1275 02b5 50       		.byte	0x50
+ 1276 02b6 05       		.uleb128 0x5
+ 1277 02b7 03       		.byte	0x3
+ 1278 02b8 24000000 		.4byte	.LC1
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 31
+
+
+ 1279 02bc 00       		.byte	0
+ 1280 02bd 11       		.uleb128 0x11
+ 1281 02be 30000000 		.4byte	.LVL16
+ 1282 02c2 96080000 		.4byte	0x896
+ 1283 02c6 DC020000 		.4byte	0x2dc
+ 1284 02ca 12       		.uleb128 0x12
+ 1285 02cb 01       		.uleb128 0x1
+ 1286 02cc 50       		.byte	0x50
+ 1287 02cd 02       		.uleb128 0x2
+ 1288 02ce 74       		.byte	0x74
+ 1289 02cf 00       		.sleb128 0
+ 1290 02d0 12       		.uleb128 0x12
+ 1291 02d1 01       		.uleb128 0x1
+ 1292 02d2 51       		.byte	0x51
+ 1293 02d3 02       		.uleb128 0x2
+ 1294 02d4 91       		.byte	0x91
+ 1295 02d5 6C       		.sleb128 -20
+ 1296 02d6 12       		.uleb128 0x12
+ 1297 02d7 01       		.uleb128 0x1
+ 1298 02d8 52       		.byte	0x52
+ 1299 02d9 01       		.uleb128 0x1
+ 1300 02da 3A       		.byte	0x3a
+ 1301 02db 00       		.byte	0
+ 1302 02dc 11       		.uleb128 0x11
+ 1303 02dd 40000000 		.4byte	.LVL18
+ 1304 02e1 8B080000 		.4byte	0x88b
+ 1305 02e5 F3020000 		.4byte	0x2f3
+ 1306 02e9 12       		.uleb128 0x12
+ 1307 02ea 01       		.uleb128 0x1
+ 1308 02eb 50       		.byte	0x50
+ 1309 02ec 05       		.uleb128 0x5
+ 1310 02ed 03       		.byte	0x3
+ 1311 02ee 24000000 		.4byte	.LC1
+ 1312 02f2 00       		.byte	0
+ 1313 02f3 11       		.uleb128 0x11
+ 1314 02f4 4C000000 		.4byte	.LVL21
+ 1315 02f8 8B080000 		.4byte	0x88b
+ 1316 02fc 0A030000 		.4byte	0x30a
+ 1317 0300 12       		.uleb128 0x12
+ 1318 0301 01       		.uleb128 0x1
+ 1319 0302 50       		.byte	0x50
+ 1320 0303 05       		.uleb128 0x5
+ 1321 0304 03       		.byte	0x3
+ 1322 0305 44000000 		.4byte	.LC2
+ 1323 0309 00       		.byte	0
+ 1324 030a 11       		.uleb128 0x11
+ 1325 030b 5E000000 		.4byte	.LVL24
+ 1326 030f 8B080000 		.4byte	0x88b
+ 1327 0313 21030000 		.4byte	0x321
+ 1328 0317 12       		.uleb128 0x12
+ 1329 0318 01       		.uleb128 0x1
+ 1330 0319 50       		.byte	0x50
+ 1331 031a 05       		.uleb128 0x5
+ 1332 031b 03       		.byte	0x3
+ 1333 031c 60000000 		.4byte	.LC3
+ 1334 0320 00       		.byte	0
+ 1335 0321 11       		.uleb128 0x11
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 32
+
+
+ 1336 0322 70000000 		.4byte	.LVL27
+ 1337 0326 8B080000 		.4byte	0x88b
+ 1338 032a 38030000 		.4byte	0x338
+ 1339 032e 12       		.uleb128 0x12
+ 1340 032f 01       		.uleb128 0x1
+ 1341 0330 50       		.byte	0x50
+ 1342 0331 05       		.uleb128 0x5
+ 1343 0332 03       		.byte	0x3
+ 1344 0333 80000000 		.4byte	.LC4
+ 1345 0337 00       		.byte	0
+ 1346 0338 11       		.uleb128 0x11
+ 1347 0339 88000000 		.4byte	.LVL31
+ 1348 033d 8B080000 		.4byte	0x88b
+ 1349 0341 4F030000 		.4byte	0x34f
+ 1350 0345 12       		.uleb128 0x12
+ 1351 0346 01       		.uleb128 0x1
+ 1352 0347 50       		.byte	0x50
+ 1353 0348 05       		.uleb128 0x5
+ 1354 0349 03       		.byte	0x3
+ 1355 034a 98000000 		.4byte	.LC5
+ 1356 034e 00       		.byte	0
+ 1357 034f 0C       		.uleb128 0xc
+ 1358 0350 94000000 		.4byte	.LVL32
+ 1359 0354 A1080000 		.4byte	0x8a1
+ 1360 0358 13       		.uleb128 0x13
+ 1361 0359 9A000000 		.4byte	.LVL33
+ 1362 035d 8B080000 		.4byte	0x88b
+ 1363 0361 12       		.uleb128 0x12
+ 1364 0362 01       		.uleb128 0x1
+ 1365 0363 50       		.byte	0x50
+ 1366 0364 05       		.uleb128 0x5
+ 1367 0365 03       		.byte	0x3
+ 1368 0366 A4000000 		.4byte	.LC6
+ 1369 036a 00       		.byte	0
+ 1370 036b 00       		.byte	0
+ 1371 036c 16       		.uleb128 0x16
+ 1372 036d 6C030000 		.4byte	.LASF29
+ 1373 0371 01       		.byte	0x1
+ 1374 0372 64       		.byte	0x64
+ 1375 0373 00000000 		.4byte	.LFB67
+ 1376 0377 44010000 		.4byte	.LFE67-.LFB67
+ 1377 037b 01       		.uleb128 0x1
+ 1378 037c 9C       		.byte	0x9c
+ 1379 037d E8050000 		.4byte	0x5e8
+ 1380 0381 0E       		.uleb128 0xe
+ 1381 0382 FB000000 		.4byte	.LASF30
+ 1382 0386 01       		.byte	0x1
+ 1383 0387 64       		.byte	0x64
+ 1384 0388 D3000000 		.4byte	0xd3
+ 1385 038c 68010000 		.4byte	.LLST8
+ 1386 0390 0E       		.uleb128 0xe
+ 1387 0391 20010000 		.4byte	.LASF31
+ 1388 0395 01       		.byte	0x1
+ 1389 0396 64       		.byte	0x64
+ 1390 0397 81000000 		.4byte	0x81
+ 1391 039b A1010000 		.4byte	.LLST9
+ 1392 039f 0E       		.uleb128 0xe
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 33
+
+
+ 1393 03a0 C6010000 		.4byte	.LASF32
+ 1394 03a4 01       		.byte	0x1
+ 1395 03a5 64       		.byte	0x64
+ 1396 03a6 81000000 		.4byte	0x81
+ 1397 03aa C2010000 		.4byte	.LLST10
+ 1398 03ae 10       		.uleb128 0x10
+ 1399 03af D2010000 		.4byte	.LASF33
+ 1400 03b3 01       		.byte	0x1
+ 1401 03b4 66       		.byte	0x66
+ 1402 03b5 D3000000 		.4byte	0xd3
+ 1403 03b9 E3010000 		.4byte	.LLST11
+ 1404 03bd 17       		.uleb128 0x17
+ 1405 03be 656E6400 		.ascii	"end\000"
+ 1406 03c2 01       		.byte	0x1
+ 1407 03c3 67       		.byte	0x67
+ 1408 03c4 CD000000 		.4byte	0xcd
+ 1409 03c8 02       		.uleb128 0x2
+ 1410 03c9 91       		.byte	0x91
+ 1411 03ca 6C       		.sleb128 -20
+ 1412 03cb 10       		.uleb128 0x10
+ 1413 03cc BB020000 		.4byte	.LASF19
+ 1414 03d0 01       		.byte	0x1
+ 1415 03d1 68       		.byte	0x68
+ 1416 03d2 61000000 		.4byte	0x61
+ 1417 03d6 F6010000 		.4byte	.LLST12
+ 1418 03da 10       		.uleb128 0x10
+ 1419 03db FD010000 		.4byte	.LASF23
+ 1420 03df 01       		.byte	0x1
+ 1421 03e0 69       		.byte	0x69
+ 1422 03e1 8D000000 		.4byte	0x8d
+ 1423 03e5 1F020000 		.4byte	.LLST13
+ 1424 03e9 18       		.uleb128 0x18
+ 1425 03ea 12000000 		.4byte	.LBB2
+ 1426 03ee 3C000000 		.4byte	.LBE2-.LBB2
+ 1427 03f2 65040000 		.4byte	0x465
+ 1428 03f6 0F       		.uleb128 0xf
+ 1429 03f7 71020000 		.4byte	.LASF22
+ 1430 03fb 01       		.byte	0x1
+ 1431 03fc 6D       		.byte	0x6d
+ 1432 03fd E8050000 		.4byte	0x5e8
+ 1433 0401 03       		.uleb128 0x3
+ 1434 0402 91       		.byte	0x91
+ 1435 0403 9C7F     		.sleb128 -100
+ 1436 0405 11       		.uleb128 0x11
+ 1437 0406 34000000 		.4byte	.LVL38
+ 1438 040a 80080000 		.4byte	0x880
+ 1439 040e 2F040000 		.4byte	0x42f
+ 1440 0412 12       		.uleb128 0x12
+ 1441 0413 01       		.uleb128 0x1
+ 1442 0414 50       		.byte	0x50
+ 1443 0415 03       		.uleb128 0x3
+ 1444 0416 91       		.byte	0x91
+ 1445 0417 9C7F     		.sleb128 -100
+ 1446 0419 12       		.uleb128 0x12
+ 1447 041a 01       		.uleb128 0x1
+ 1448 041b 51       		.byte	0x51
+ 1449 041c 02       		.uleb128 0x2
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 34
+
+
+ 1450 041d 08       		.byte	0x8
+ 1451 041e 50       		.byte	0x50
+ 1452 041f 12       		.uleb128 0x12
+ 1453 0420 01       		.uleb128 0x1
+ 1454 0421 52       		.byte	0x52
+ 1455 0422 05       		.uleb128 0x5
+ 1456 0423 03       		.byte	0x3
+ 1457 0424 B8000000 		.4byte	.LC8
+ 1458 0428 12       		.uleb128 0x12
+ 1459 0429 01       		.uleb128 0x1
+ 1460 042a 53       		.byte	0x53
+ 1461 042b 02       		.uleb128 0x2
+ 1462 042c 76       		.byte	0x76
+ 1463 042d 01       		.sleb128 1
+ 1464 042e 00       		.byte	0
+ 1465 042f 11       		.uleb128 0x11
+ 1466 0430 46000000 		.4byte	.LVL39
+ 1467 0434 80080000 		.4byte	0x880
+ 1468 0438 53040000 		.4byte	0x453
+ 1469 043c 12       		.uleb128 0x12
+ 1470 043d 01       		.uleb128 0x1
+ 1471 043e 50       		.byte	0x50
+ 1472 043f 03       		.uleb128 0x3
+ 1473 0440 91       		.byte	0x91
+ 1474 0441 9C7F     		.sleb128 -100
+ 1475 0443 12       		.uleb128 0x12
+ 1476 0444 01       		.uleb128 0x1
+ 1477 0445 51       		.byte	0x51
+ 1478 0446 02       		.uleb128 0x2
+ 1479 0447 08       		.byte	0x8
+ 1480 0448 50       		.byte	0x50
+ 1481 0449 12       		.uleb128 0x12
+ 1482 044a 01       		.uleb128 0x1
+ 1483 044b 52       		.byte	0x52
+ 1484 044c 05       		.uleb128 0x5
+ 1485 044d 03       		.byte	0x3
+ 1486 044e EC000000 		.4byte	.LC9
+ 1487 0452 00       		.byte	0
+ 1488 0453 13       		.uleb128 0x13
+ 1489 0454 4C000000 		.4byte	.LVL40
+ 1490 0458 8B080000 		.4byte	0x88b
+ 1491 045c 12       		.uleb128 0x12
+ 1492 045d 01       		.uleb128 0x1
+ 1493 045e 50       		.byte	0x50
+ 1494 045f 03       		.uleb128 0x3
+ 1495 0460 91       		.byte	0x91
+ 1496 0461 9C7F     		.sleb128 -100
+ 1497 0463 00       		.byte	0
+ 1498 0464 00       		.byte	0
+ 1499 0465 11       		.uleb128 0x11
+ 1500 0466 10000000 		.4byte	.LVL37
+ 1501 046a AC080000 		.4byte	0x8ac
+ 1502 046e 82040000 		.4byte	0x482
+ 1503 0472 12       		.uleb128 0x12
+ 1504 0473 01       		.uleb128 0x1
+ 1505 0474 50       		.byte	0x50
+ 1506 0475 02       		.uleb128 0x2
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 35
+
+
+ 1507 0476 74       		.byte	0x74
+ 1508 0477 00       		.sleb128 0
+ 1509 0478 12       		.uleb128 0x12
+ 1510 0479 01       		.uleb128 0x1
+ 1511 047a 51       		.byte	0x51
+ 1512 047b 05       		.uleb128 0x5
+ 1513 047c 03       		.byte	0x3
+ 1514 047d B0000000 		.4byte	.LC7
+ 1515 0481 00       		.byte	0
+ 1516 0482 11       		.uleb128 0x11
+ 1517 0483 56000000 		.4byte	.LVL41
+ 1518 0487 AC080000 		.4byte	0x8ac
+ 1519 048b 9F040000 		.4byte	0x49f
+ 1520 048f 12       		.uleb128 0x12
+ 1521 0490 01       		.uleb128 0x1
+ 1522 0491 50       		.byte	0x50
+ 1523 0492 02       		.uleb128 0x2
+ 1524 0493 74       		.byte	0x74
+ 1525 0494 00       		.sleb128 0
+ 1526 0495 12       		.uleb128 0x12
+ 1527 0496 01       		.uleb128 0x1
+ 1528 0497 51       		.byte	0x51
+ 1529 0498 05       		.uleb128 0x5
+ 1530 0499 03       		.byte	0x3
+ 1531 049a 08010000 		.4byte	.LC10
+ 1532 049e 00       		.byte	0
+ 1533 049f 11       		.uleb128 0x11
+ 1534 04a0 60000000 		.4byte	.LVL42
+ 1535 04a4 8B080000 		.4byte	0x88b
+ 1536 04a8 B6040000 		.4byte	0x4b6
+ 1537 04ac 12       		.uleb128 0x12
+ 1538 04ad 01       		.uleb128 0x1
+ 1539 04ae 50       		.byte	0x50
+ 1540 04af 05       		.uleb128 0x5
+ 1541 04b0 03       		.byte	0x3
+ 1542 04b1 10010000 		.4byte	.LC11
+ 1543 04b5 00       		.byte	0
+ 1544 04b6 11       		.uleb128 0x11
+ 1545 04b7 70000000 		.4byte	.LVL43
+ 1546 04bb 8B080000 		.4byte	0x88b
+ 1547 04bf CD040000 		.4byte	0x4cd
+ 1548 04c3 12       		.uleb128 0x12
+ 1549 04c4 01       		.uleb128 0x1
+ 1550 04c5 50       		.byte	0x50
+ 1551 04c6 05       		.uleb128 0x5
+ 1552 04c7 03       		.byte	0x3
+ 1553 04c8 28010000 		.4byte	.LC12
+ 1554 04cc 00       		.byte	0
+ 1555 04cd 11       		.uleb128 0x11
+ 1556 04ce 7C000000 		.4byte	.LVL44
+ 1557 04d2 B7080000 		.4byte	0x8b7
+ 1558 04d6 EF040000 		.4byte	0x4ef
+ 1559 04da 12       		.uleb128 0x12
+ 1560 04db 01       		.uleb128 0x1
+ 1561 04dc 50       		.byte	0x50
+ 1562 04dd 02       		.uleb128 0x2
+ 1563 04de 74       		.byte	0x74
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 36
+
+
+ 1564 04df 00       		.sleb128 0
+ 1565 04e0 12       		.uleb128 0x12
+ 1566 04e1 01       		.uleb128 0x1
+ 1567 04e2 51       		.byte	0x51
+ 1568 04e3 05       		.uleb128 0x5
+ 1569 04e4 03       		.byte	0x3
+ 1570 04e5 40010000 		.4byte	.LC13
+ 1571 04e9 12       		.uleb128 0x12
+ 1572 04ea 01       		.uleb128 0x1
+ 1573 04eb 52       		.byte	0x52
+ 1574 04ec 01       		.uleb128 0x1
+ 1575 04ed 34       		.byte	0x34
+ 1576 04ee 00       		.byte	0
+ 1577 04ef 11       		.uleb128 0x11
+ 1578 04f0 86000000 		.4byte	.LVL45
+ 1579 04f4 8B080000 		.4byte	0x88b
+ 1580 04f8 06050000 		.4byte	0x506
+ 1581 04fc 12       		.uleb128 0x12
+ 1582 04fd 01       		.uleb128 0x1
+ 1583 04fe 50       		.byte	0x50
+ 1584 04ff 05       		.uleb128 0x5
+ 1585 0500 03       		.byte	0x3
+ 1586 0501 10010000 		.4byte	.LC11
+ 1587 0505 00       		.byte	0
+ 1588 0506 11       		.uleb128 0x11
+ 1589 0507 8E000000 		.4byte	.LVL46
+ 1590 050b 28020000 		.4byte	0x228
+ 1591 050f 1A050000 		.4byte	0x51a
+ 1592 0513 12       		.uleb128 0x12
+ 1593 0514 01       		.uleb128 0x1
+ 1594 0515 50       		.byte	0x50
+ 1595 0516 02       		.uleb128 0x2
+ 1596 0517 74       		.byte	0x74
+ 1597 0518 04       		.sleb128 4
+ 1598 0519 00       		.byte	0
+ 1599 051a 11       		.uleb128 0x11
+ 1600 051b 9A000000 		.4byte	.LVL47
+ 1601 051f B7080000 		.4byte	0x8b7
+ 1602 0523 3C050000 		.4byte	0x53c
+ 1603 0527 12       		.uleb128 0x12
+ 1604 0528 01       		.uleb128 0x1
+ 1605 0529 50       		.byte	0x50
+ 1606 052a 02       		.uleb128 0x2
+ 1607 052b 74       		.byte	0x74
+ 1608 052c 00       		.sleb128 0
+ 1609 052d 12       		.uleb128 0x12
+ 1610 052e 01       		.uleb128 0x1
+ 1611 052f 51       		.byte	0x51
+ 1612 0530 05       		.uleb128 0x5
+ 1613 0531 03       		.byte	0x3
+ 1614 0532 48010000 		.4byte	.LC14
+ 1615 0536 12       		.uleb128 0x12
+ 1616 0537 01       		.uleb128 0x1
+ 1617 0538 52       		.byte	0x52
+ 1618 0539 01       		.uleb128 0x1
+ 1619 053a 34       		.byte	0x34
+ 1620 053b 00       		.byte	0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 37
+
+
+ 1621 053c 11       		.uleb128 0x11
+ 1622 053d A2000000 		.4byte	.LVL48
+ 1623 0541 8B080000 		.4byte	0x88b
+ 1624 0545 53050000 		.4byte	0x553
+ 1625 0549 12       		.uleb128 0x12
+ 1626 054a 01       		.uleb128 0x1
+ 1627 054b 50       		.byte	0x50
+ 1628 054c 05       		.uleb128 0x5
+ 1629 054d 03       		.byte	0x3
+ 1630 054e 50010000 		.4byte	.LC15
+ 1631 0552 00       		.byte	0
+ 1632 0553 11       		.uleb128 0x11
+ 1633 0554 A8000000 		.4byte	.LVL49
+ 1634 0558 8B080000 		.4byte	0x88b
+ 1635 055c 67050000 		.4byte	0x567
+ 1636 0560 12       		.uleb128 0x12
+ 1637 0561 01       		.uleb128 0x1
+ 1638 0562 50       		.byte	0x50
+ 1639 0563 02       		.uleb128 0x2
+ 1640 0564 74       		.byte	0x74
+ 1641 0565 00       		.sleb128 0
+ 1642 0566 00       		.byte	0
+ 1643 0567 11       		.uleb128 0x11
+ 1644 0568 AE000000 		.4byte	.LVL50
+ 1645 056c 8B080000 		.4byte	0x88b
+ 1646 0570 7E050000 		.4byte	0x57e
+ 1647 0574 12       		.uleb128 0x12
+ 1648 0575 01       		.uleb128 0x1
+ 1649 0576 50       		.byte	0x50
+ 1650 0577 05       		.uleb128 0x5
+ 1651 0578 03       		.byte	0x3
+ 1652 0579 60010000 		.4byte	.LC16
+ 1653 057d 00       		.byte	0
+ 1654 057e 11       		.uleb128 0x11
+ 1655 057f BC000000 		.4byte	.LVL52
+ 1656 0583 96080000 		.4byte	0x896
+ 1657 0587 9D050000 		.4byte	0x59d
+ 1658 058b 12       		.uleb128 0x12
+ 1659 058c 01       		.uleb128 0x1
+ 1660 058d 50       		.byte	0x50
+ 1661 058e 02       		.uleb128 0x2
+ 1662 058f 74       		.byte	0x74
+ 1663 0590 00       		.sleb128 0
+ 1664 0591 12       		.uleb128 0x12
+ 1665 0592 01       		.uleb128 0x1
+ 1666 0593 51       		.byte	0x51
+ 1667 0594 02       		.uleb128 0x2
+ 1668 0595 91       		.byte	0x91
+ 1669 0596 6C       		.sleb128 -20
+ 1670 0597 12       		.uleb128 0x12
+ 1671 0598 01       		.uleb128 0x1
+ 1672 0599 52       		.byte	0x52
+ 1673 059a 01       		.uleb128 0x1
+ 1674 059b 3A       		.byte	0x3a
+ 1675 059c 00       		.byte	0
+ 1676 059d 11       		.uleb128 0x11
+ 1677 059e D4000000 		.4byte	.LVL54
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 38
+
+
+ 1678 05a2 8B080000 		.4byte	0x88b
+ 1679 05a6 B4050000 		.4byte	0x5b4
+ 1680 05aa 12       		.uleb128 0x12
+ 1681 05ab 01       		.uleb128 0x1
+ 1682 05ac 50       		.byte	0x50
+ 1683 05ad 05       		.uleb128 0x5
+ 1684 05ae 03       		.byte	0x3
+ 1685 05af 44000000 		.4byte	.LC2
+ 1686 05b3 00       		.byte	0
+ 1687 05b4 11       		.uleb128 0x11
+ 1688 05b5 DE000000 		.4byte	.LVL57
+ 1689 05b9 8B080000 		.4byte	0x88b
+ 1690 05bd CB050000 		.4byte	0x5cb
+ 1691 05c1 12       		.uleb128 0x12
+ 1692 05c2 01       		.uleb128 0x1
+ 1693 05c3 50       		.byte	0x50
+ 1694 05c4 05       		.uleb128 0x5
+ 1695 05c5 03       		.byte	0x3
+ 1696 05c6 10010000 		.4byte	.LC11
+ 1697 05ca 00       		.byte	0
+ 1698 05cb 0C       		.uleb128 0xc
+ 1699 05cc 02010000 		.4byte	.LVL61
+ 1700 05d0 75080000 		.4byte	0x875
+ 1701 05d4 13       		.uleb128 0x13
+ 1702 05d5 08010000 		.4byte	.LVL62
+ 1703 05d9 8B080000 		.4byte	0x88b
+ 1704 05dd 12       		.uleb128 0x12
+ 1705 05de 01       		.uleb128 0x1
+ 1706 05df 50       		.byte	0x50
+ 1707 05e0 05       		.uleb128 0x5
+ 1708 05e1 03       		.byte	0x3
+ 1709 05e2 64010000 		.4byte	.LC17
+ 1710 05e6 00       		.byte	0
+ 1711 05e7 00       		.byte	0
+ 1712 05e8 14       		.uleb128 0x14
+ 1713 05e9 B3000000 		.4byte	0xb3
+ 1714 05ed F8050000 		.4byte	0x5f8
+ 1715 05f1 15       		.uleb128 0x15
+ 1716 05f2 C6000000 		.4byte	0xc6
+ 1717 05f6 4F       		.byte	0x4f
+ 1718 05f7 00       		.byte	0
+ 1719 05f8 19       		.uleb128 0x19
+ 1720 05f9 51000000 		.4byte	.LASF66
+ 1721 05fd 01       		.byte	0x1
+ 1722 05fe B8       		.byte	0xb8
+ 1723 05ff 33000000 		.4byte	0x33
+ 1724 0603 00000000 		.4byte	.LFB68
+ 1725 0607 6C010000 		.4byte	.LFE68-.LFB68
+ 1726 060b 01       		.uleb128 0x1
+ 1727 060c 9C       		.byte	0x9c
+ 1728 060d 06080000 		.4byte	0x806
+ 1729 0611 10       		.uleb128 0x10
+ 1730 0612 DB010000 		.4byte	.LASF34
+ 1731 0616 01       		.byte	0x1
+ 1732 0617 BA       		.byte	0xba
+ 1733 0618 99000000 		.4byte	0x99
+ 1734 061c 32020000 		.4byte	.LLST14
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 39
+
+
+ 1735 0620 10       		.uleb128 0x10
+ 1736 0621 AB020000 		.4byte	.LASF35
+ 1737 0625 01       		.byte	0x1
+ 1738 0626 BB       		.byte	0xbb
+ 1739 0627 99000000 		.4byte	0x99
+ 1740 062b 67020000 		.4byte	.LLST15
+ 1741 062f 10       		.uleb128 0x10
+ 1742 0630 05020000 		.4byte	.LASF36
+ 1743 0634 01       		.byte	0x1
+ 1744 0635 BC       		.byte	0xbc
+ 1745 0636 99000000 		.4byte	0x99
+ 1746 063a 86020000 		.4byte	.LLST16
+ 1747 063e 10       		.uleb128 0x10
+ 1748 063f 4F020000 		.4byte	.LASF37
+ 1749 0643 01       		.byte	0x1
+ 1750 0644 BD       		.byte	0xbd
+ 1751 0645 81000000 		.4byte	0x81
+ 1752 0649 A4020000 		.4byte	.LLST17
+ 1753 064d 10       		.uleb128 0x10
+ 1754 064e 68000000 		.4byte	.LASF38
+ 1755 0652 01       		.byte	0x1
+ 1756 0653 BE       		.byte	0xbe
+ 1757 0654 81000000 		.4byte	0x81
+ 1758 0658 C2020000 		.4byte	.LLST18
+ 1759 065c 10       		.uleb128 0x10
+ 1760 065d 5B020000 		.4byte	.LASF39
+ 1761 0661 01       		.byte	0x1
+ 1762 0662 BF       		.byte	0xbf
+ 1763 0663 81000000 		.4byte	0x81
+ 1764 0667 F6020000 		.4byte	.LLST19
+ 1765 066b 10       		.uleb128 0x10
+ 1766 066c 20010000 		.4byte	.LASF31
+ 1767 0670 01       		.byte	0x1
+ 1768 0671 C0       		.byte	0xc0
+ 1769 0672 81000000 		.4byte	0x81
+ 1770 0676 2A030000 		.4byte	.LLST20
+ 1771 067a 10       		.uleb128 0x10
+ 1772 067b C6010000 		.4byte	.LASF32
+ 1773 067f 01       		.byte	0x1
+ 1774 0680 C1       		.byte	0xc1
+ 1775 0681 81000000 		.4byte	0x81
+ 1776 0685 8E030000 		.4byte	.LLST21
+ 1777 0689 10       		.uleb128 0x10
+ 1778 068a 00000000 		.4byte	.LASF40
+ 1779 068e 01       		.byte	0x1
+ 1780 068f C2       		.byte	0xc2
+ 1781 0690 99000000 		.4byte	0x99
+ 1782 0694 CF030000 		.4byte	.LLST22
+ 1783 0698 1A       		.uleb128 0x1a
+ 1784 0699 636800   		.ascii	"ch\000"
+ 1785 069c 01       		.byte	0x1
+ 1786 069d C3       		.byte	0xc3
+ 1787 069e 81000000 		.4byte	0x81
+ 1788 06a2 20040000 		.4byte	.LLST23
+ 1789 06a6 0F       		.uleb128 0xf
+ 1790 06a7 8B030000 		.4byte	.LASF41
+ 1791 06ab 01       		.byte	0x1
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 40
+
+
+ 1792 06ac C5       		.byte	0xc5
+ 1793 06ad 06080000 		.4byte	0x806
+ 1794 06b1 03       		.uleb128 0x3
+ 1795 06b2 91       		.byte	0x91
+ 1796 06b3 B87F     		.sleb128 -72
+ 1797 06b5 10       		.uleb128 0x10
+ 1798 06b6 85010000 		.4byte	.LASF42
+ 1799 06ba 01       		.byte	0x1
+ 1800 06bb C6       		.byte	0xc6
+ 1801 06bc 81000000 		.4byte	0x81
+ 1802 06c0 54040000 		.4byte	.LLST24
+ 1803 06c4 10       		.uleb128 0x10
+ 1804 06c5 10020000 		.4byte	.LASF43
+ 1805 06c9 01       		.byte	0x1
+ 1806 06ca C7       		.byte	0xc7
+ 1807 06cb 81000000 		.4byte	0x81
+ 1808 06cf 9A040000 		.4byte	.LLST25
+ 1809 06d3 0C       		.uleb128 0xc
+ 1810 06d4 0A000000 		.4byte	.LVL64
+ 1811 06d8 C2080000 		.4byte	0x8c2
+ 1812 06dc 11       		.uleb128 0x11
+ 1813 06dd 10000000 		.4byte	.LVL65
+ 1814 06e1 CD080000 		.4byte	0x8cd
+ 1815 06e5 F3060000 		.4byte	0x6f3
+ 1816 06e9 12       		.uleb128 0x12
+ 1817 06ea 01       		.uleb128 0x1
+ 1818 06eb 50       		.byte	0x50
+ 1819 06ec 05       		.uleb128 0x5
+ 1820 06ed 03       		.byte	0x3
+ 1821 06ee 00000000 		.4byte	TimerTickHandler
+ 1822 06f2 00       		.byte	0
+ 1823 06f3 0C       		.uleb128 0xc
+ 1824 06f4 16000000 		.4byte	.LVL66
+ 1825 06f8 D8080000 		.4byte	0x8d8
+ 1826 06fc 0C       		.uleb128 0xc
+ 1827 06fd 1A000000 		.4byte	.LVL67
+ 1828 0701 E3080000 		.4byte	0x8e3
+ 1829 0705 0C       		.uleb128 0xc
+ 1830 0706 1E000000 		.4byte	.LVL68
+ 1831 070a EE080000 		.4byte	0x8ee
+ 1832 070e 11       		.uleb128 0x11
+ 1833 070f 26000000 		.4byte	.LVL70
+ 1834 0713 8B080000 		.4byte	0x88b
+ 1835 0717 25070000 		.4byte	0x725
+ 1836 071b 12       		.uleb128 0x12
+ 1837 071c 01       		.uleb128 0x1
+ 1838 071d 50       		.byte	0x50
+ 1839 071e 05       		.uleb128 0x5
+ 1840 071f 03       		.byte	0x3
+ 1841 0720 6C010000 		.4byte	.LC18
+ 1842 0724 00       		.byte	0
+ 1843 0725 0C       		.uleb128 0xc
+ 1844 0726 46000000 		.4byte	.LVL74
+ 1845 072a EE080000 		.4byte	0x8ee
+ 1846 072e 11       		.uleb128 0x11
+ 1847 072f 6A000000 		.4byte	.LVL81
+ 1848 0733 8B080000 		.4byte	0x88b
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 41
+
+
+ 1849 0737 45070000 		.4byte	0x745
+ 1850 073b 12       		.uleb128 0x12
+ 1851 073c 01       		.uleb128 0x1
+ 1852 073d 50       		.byte	0x50
+ 1853 073e 05       		.uleb128 0x5
+ 1854 073f 03       		.byte	0x3
+ 1855 0740 8C010000 		.4byte	.LC19
+ 1856 0744 00       		.byte	0
+ 1857 0745 11       		.uleb128 0x11
+ 1858 0746 80000000 		.4byte	.LVL84
+ 1859 074a 8B080000 		.4byte	0x88b
+ 1860 074e 5C070000 		.4byte	0x75c
+ 1861 0752 12       		.uleb128 0x12
+ 1862 0753 01       		.uleb128 0x1
+ 1863 0754 50       		.byte	0x50
+ 1864 0755 05       		.uleb128 0x5
+ 1865 0756 03       		.byte	0x3
+ 1866 0757 A0010000 		.4byte	.LC20
+ 1867 075b 00       		.byte	0
+ 1868 075c 11       		.uleb128 0x11
+ 1869 075d 8A000000 		.4byte	.LVL87
+ 1870 0761 8B080000 		.4byte	0x88b
+ 1871 0765 73070000 		.4byte	0x773
+ 1872 0769 12       		.uleb128 0x12
+ 1873 076a 01       		.uleb128 0x1
+ 1874 076b 50       		.byte	0x50
+ 1875 076c 05       		.uleb128 0x5
+ 1876 076d 03       		.byte	0x3
+ 1877 076e BC010000 		.4byte	.LC21
+ 1878 0772 00       		.byte	0
+ 1879 0773 11       		.uleb128 0x11
+ 1880 0774 90000000 		.4byte	.LVL88
+ 1881 0778 29010000 		.4byte	0x129
+ 1882 077c 86070000 		.4byte	0x786
+ 1883 0780 12       		.uleb128 0x12
+ 1884 0781 01       		.uleb128 0x1
+ 1885 0782 50       		.byte	0x50
+ 1886 0783 01       		.uleb128 0x1
+ 1887 0784 30       		.byte	0x30
+ 1888 0785 00       		.byte	0
+ 1889 0786 11       		.uleb128 0x11
+ 1890 0787 AE000000 		.4byte	.LVL93
+ 1891 078b 8B080000 		.4byte	0x88b
+ 1892 078f 9D070000 		.4byte	0x79d
+ 1893 0793 12       		.uleb128 0x12
+ 1894 0794 01       		.uleb128 0x1
+ 1895 0795 50       		.byte	0x50
+ 1896 0796 05       		.uleb128 0x5
+ 1897 0797 03       		.byte	0x3
+ 1898 0798 C8010000 		.4byte	.LC22
+ 1899 079c 00       		.byte	0
+ 1900 079d 11       		.uleb128 0x11
+ 1901 079e DC000000 		.4byte	.LVL97
+ 1902 07a2 29010000 		.4byte	0x129
+ 1903 07a6 B1070000 		.4byte	0x7b1
+ 1904 07aa 12       		.uleb128 0x12
+ 1905 07ab 01       		.uleb128 0x1
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 42
+
+
+ 1906 07ac 50       		.byte	0x50
+ 1907 07ad 02       		.uleb128 0x2
+ 1908 07ae 76       		.byte	0x76
+ 1909 07af 00       		.sleb128 0
+ 1910 07b0 00       		.byte	0
+ 1911 07b1 11       		.uleb128 0x11
+ 1912 07b2 E6000000 		.4byte	.LVL100
+ 1913 07b6 8B080000 		.4byte	0x88b
+ 1914 07ba C8070000 		.4byte	0x7c8
+ 1915 07be 12       		.uleb128 0x12
+ 1916 07bf 01       		.uleb128 0x1
+ 1917 07c0 50       		.byte	0x50
+ 1918 07c1 05       		.uleb128 0x5
+ 1919 07c2 03       		.byte	0x3
+ 1920 07c3 D0010000 		.4byte	.LC23
+ 1921 07c7 00       		.byte	0
+ 1922 07c8 0C       		.uleb128 0xc
+ 1923 07c9 EE000000 		.4byte	.LVL102
+ 1924 07cd F9080000 		.4byte	0x8f9
+ 1925 07d1 11       		.uleb128 0x11
+ 1926 07d2 00010000 		.4byte	.LVL104
+ 1927 07d6 8B080000 		.4byte	0x88b
+ 1928 07da E8070000 		.4byte	0x7e8
+ 1929 07de 12       		.uleb128 0x12
+ 1930 07df 01       		.uleb128 0x1
+ 1931 07e0 50       		.byte	0x50
+ 1932 07e1 05       		.uleb128 0x5
+ 1933 07e2 03       		.byte	0x3
+ 1934 07e3 E4010000 		.4byte	.LC24
+ 1935 07e7 00       		.byte	0
+ 1936 07e8 13       		.uleb128 0x13
+ 1937 07e9 22010000 		.4byte	.LVL109
+ 1938 07ed 6C030000 		.4byte	0x36c
+ 1939 07f1 12       		.uleb128 0x12
+ 1940 07f2 01       		.uleb128 0x1
+ 1941 07f3 50       		.byte	0x50
+ 1942 07f4 03       		.uleb128 0x3
+ 1943 07f5 91       		.byte	0x91
+ 1944 07f6 B87F     		.sleb128 -72
+ 1945 07f8 12       		.uleb128 0x12
+ 1946 07f9 01       		.uleb128 0x1
+ 1947 07fa 51       		.byte	0x51
+ 1948 07fb 02       		.uleb128 0x2
+ 1949 07fc 78       		.byte	0x78
+ 1950 07fd 00       		.sleb128 0
+ 1951 07fe 12       		.uleb128 0x12
+ 1952 07ff 01       		.uleb128 0x1
+ 1953 0800 52       		.byte	0x52
+ 1954 0801 02       		.uleb128 0x2
+ 1955 0802 76       		.byte	0x76
+ 1956 0803 00       		.sleb128 0
+ 1957 0804 00       		.byte	0
+ 1958 0805 00       		.byte	0
+ 1959 0806 14       		.uleb128 0x14
+ 1960 0807 B3000000 		.4byte	0xb3
+ 1961 080b 16080000 		.4byte	0x816
+ 1962 080f 15       		.uleb128 0x15
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 43
+
+
+ 1963 0810 C6000000 		.4byte	0xc6
+ 1964 0814 1F       		.byte	0x1f
+ 1965 0815 00       		.byte	0
+ 1966 0816 0F       		.uleb128 0xf
+ 1967 0817 56000000 		.4byte	.LASF44
+ 1968 081b 01       		.byte	0x1
+ 1969 081c 08       		.byte	0x8
+ 1970 081d BA000000 		.4byte	0xba
+ 1971 0821 05       		.uleb128 0x5
+ 1972 0822 03       		.byte	0x3
+ 1973 0823 00000000 		.4byte	elapsedMs
+ 1974 0827 14       		.uleb128 0x14
+ 1975 0828 FF000000 		.4byte	0xff
+ 1976 082c 37080000 		.4byte	0x837
+ 1977 0830 15       		.uleb128 0x15
+ 1978 0831 C6000000 		.4byte	0xc6
+ 1979 0835 04       		.byte	0x4
+ 1980 0836 00       		.byte	0
+ 1981 0837 0F       		.uleb128 0xf
+ 1982 0838 E6010000 		.4byte	.LASF45
+ 1983 083c 01       		.byte	0x1
+ 1984 083d 19       		.byte	0x19
+ 1985 083e 27080000 		.4byte	0x827
+ 1986 0842 05       		.uleb128 0x5
+ 1987 0843 03       		.byte	0x3
+ 1988 0844 04000000 		.4byte	steps
+ 1989 0848 0F       		.uleb128 0xf
+ 1990 0849 45020000 		.4byte	.LASF46
+ 1991 084d 01       		.byte	0x1
+ 1992 084e 1A       		.byte	0x1a
+ 1993 084f 81000000 		.4byte	0x81
+ 1994 0853 05       		.uleb128 0x5
+ 1995 0854 03       		.byte	0x3
+ 1996 0855 2C000000 		.4byte	stepCount
+ 1997 0859 1B       		.uleb128 0x1b
+ 1998 085a D1020000 		.4byte	.LASF67
+ 1999 085e 0D       		.byte	0xd
+ 2000 085f 1207     		.2byte	0x712
+ 2001 0861 65080000 		.4byte	0x865
+ 2002 0865 06       		.uleb128 0x6
+ 2003 0866 76000000 		.4byte	0x76
+ 2004 086a 1C       		.uleb128 0x1c
+ 2005 086b 75000000 		.4byte	.LASF47
+ 2006 086f 75000000 		.4byte	.LASF47
+ 2007 0873 05       		.byte	0x5
+ 2008 0874 5E       		.byte	0x5e
+ 2009 0875 1C       		.uleb128 0x1c
+ 2010 0876 54010000 		.4byte	.LASF48
+ 2011 087a 54010000 		.4byte	.LASF48
+ 2012 087e 06       		.byte	0x6
+ 2013 087f C3       		.byte	0xc3
+ 2014 0880 1C       		.uleb128 0x1c
+ 2015 0881 4B010000 		.4byte	.LASF49
+ 2016 0885 4B010000 		.4byte	.LASF49
+ 2017 0889 07       		.byte	0x7
+ 2018 088a FD       		.byte	0xfd
+ 2019 088b 1C       		.uleb128 0x1c
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 44
+
+
+ 2020 088c 9E000000 		.4byte	.LASF50
+ 2021 0890 9E000000 		.4byte	.LASF50
+ 2022 0894 08       		.byte	0x8
+ 2023 0895 8B       		.byte	0x8b
+ 2024 0896 1C       		.uleb128 0x1c
+ 2025 0897 44010000 		.4byte	.LASF51
+ 2026 089b 44010000 		.4byte	.LASF51
+ 2027 089f 09       		.byte	0x9
+ 2028 08a0 A2       		.byte	0xa2
+ 2029 08a1 1C       		.uleb128 0x1c
+ 2030 08a2 93030000 		.4byte	.LASF52
+ 2031 08a6 93030000 		.4byte	.LASF52
+ 2032 08aa 08       		.byte	0x8
+ 2033 08ab 8A       		.byte	0x8a
+ 2034 08ac 1C       		.uleb128 0x1c
+ 2035 08ad A4020000 		.4byte	.LASF53
+ 2036 08b1 A4020000 		.4byte	.LASF53
+ 2037 08b5 0A       		.byte	0xa
+ 2038 08b6 1C       		.byte	0x1c
+ 2039 08b7 1C       		.uleb128 0x1c
+ 2040 08b8 60000000 		.4byte	.LASF54
+ 2041 08bc 60000000 		.4byte	.LASF54
+ 2042 08c0 0A       		.byte	0xa
+ 2043 08c1 23       		.byte	0x23
+ 2044 08c2 1C       		.uleb128 0x1c
+ 2045 08c3 1F020000 		.4byte	.LASF55
+ 2046 08c7 1F020000 		.4byte	.LASF55
+ 2047 08cb 08       		.byte	0x8
+ 2048 08cc 54       		.byte	0x54
+ 2049 08cd 1C       		.uleb128 0x1c
+ 2050 08ce 16000000 		.4byte	.LASF56
+ 2051 08d2 16000000 		.4byte	.LASF56
+ 2052 08d6 0B       		.byte	0xb
+ 2053 08d7 18       		.byte	0x18
+ 2054 08d8 1C       		.uleb128 0x1c
+ 2055 08d9 93010000 		.4byte	.LASF57
+ 2056 08dd 93010000 		.4byte	.LASF57
+ 2057 08e1 05       		.byte	0x5
+ 2058 08e2 5A       		.byte	0x5a
+ 2059 08e3 1C       		.uleb128 0x1c
+ 2060 08e4 C1020000 		.4byte	.LASF58
+ 2061 08e8 C1020000 		.4byte	.LASF58
+ 2062 08ec 06       		.byte	0x6
+ 2063 08ed 92       		.byte	0x92
+ 2064 08ee 1C       		.uleb128 0x1c
+ 2065 08ef 80020000 		.4byte	.LASF59
+ 2066 08f3 80020000 		.4byte	.LASF59
+ 2067 08f7 0C       		.byte	0xc
+ 2068 08f8 29       		.byte	0x29
+ 2069 08f9 1C       		.uleb128 0x1c
+ 2070 08fa 91000000 		.4byte	.LASF60
+ 2071 08fe 91000000 		.4byte	.LASF60
+ 2072 0902 08       		.byte	0x8
+ 2073 0903 71       		.byte	0x71
+ 2074 0904 00       		.byte	0
+ 2075              		.section	.debug_abbrev,"",%progbits
+ 2076              	.Ldebug_abbrev0:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 45
+
+
+ 2077 0000 01       		.uleb128 0x1
+ 2078 0001 11       		.uleb128 0x11
+ 2079 0002 01       		.byte	0x1
+ 2080 0003 25       		.uleb128 0x25
+ 2081 0004 0E       		.uleb128 0xe
+ 2082 0005 13       		.uleb128 0x13
+ 2083 0006 0B       		.uleb128 0xb
+ 2084 0007 03       		.uleb128 0x3
+ 2085 0008 0E       		.uleb128 0xe
+ 2086 0009 1B       		.uleb128 0x1b
+ 2087 000a 0E       		.uleb128 0xe
+ 2088 000b 55       		.uleb128 0x55
+ 2089 000c 17       		.uleb128 0x17
+ 2090 000d 11       		.uleb128 0x11
+ 2091 000e 01       		.uleb128 0x1
+ 2092 000f 10       		.uleb128 0x10
+ 2093 0010 17       		.uleb128 0x17
+ 2094 0011 00       		.byte	0
+ 2095 0012 00       		.byte	0
+ 2096 0013 02       		.uleb128 0x2
+ 2097 0014 24       		.uleb128 0x24
+ 2098 0015 00       		.byte	0
+ 2099 0016 0B       		.uleb128 0xb
+ 2100 0017 0B       		.uleb128 0xb
+ 2101 0018 3E       		.uleb128 0x3e
+ 2102 0019 0B       		.uleb128 0xb
+ 2103 001a 03       		.uleb128 0x3
+ 2104 001b 0E       		.uleb128 0xe
+ 2105 001c 00       		.byte	0
+ 2106 001d 00       		.byte	0
+ 2107 001e 03       		.uleb128 0x3
+ 2108 001f 24       		.uleb128 0x24
+ 2109 0020 00       		.byte	0
+ 2110 0021 0B       		.uleb128 0xb
+ 2111 0022 0B       		.uleb128 0xb
+ 2112 0023 3E       		.uleb128 0x3e
+ 2113 0024 0B       		.uleb128 0xb
+ 2114 0025 03       		.uleb128 0x3
+ 2115 0026 08       		.uleb128 0x8
+ 2116 0027 00       		.byte	0
+ 2117 0028 00       		.byte	0
+ 2118 0029 04       		.uleb128 0x4
+ 2119 002a 16       		.uleb128 0x16
+ 2120 002b 00       		.byte	0
+ 2121 002c 03       		.uleb128 0x3
+ 2122 002d 0E       		.uleb128 0xe
+ 2123 002e 3A       		.uleb128 0x3a
+ 2124 002f 0B       		.uleb128 0xb
+ 2125 0030 3B       		.uleb128 0x3b
+ 2126 0031 0B       		.uleb128 0xb
+ 2127 0032 49       		.uleb128 0x49
+ 2128 0033 13       		.uleb128 0x13
+ 2129 0034 00       		.byte	0
+ 2130 0035 00       		.byte	0
+ 2131 0036 05       		.uleb128 0x5
+ 2132 0037 16       		.uleb128 0x16
+ 2133 0038 00       		.byte	0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 46
+
+
+ 2134 0039 03       		.uleb128 0x3
+ 2135 003a 0E       		.uleb128 0xe
+ 2136 003b 3A       		.uleb128 0x3a
+ 2137 003c 0B       		.uleb128 0xb
+ 2138 003d 3B       		.uleb128 0x3b
+ 2139 003e 05       		.uleb128 0x5
+ 2140 003f 49       		.uleb128 0x49
+ 2141 0040 13       		.uleb128 0x13
+ 2142 0041 00       		.byte	0
+ 2143 0042 00       		.byte	0
+ 2144 0043 06       		.uleb128 0x6
+ 2145 0044 35       		.uleb128 0x35
+ 2146 0045 00       		.byte	0
+ 2147 0046 49       		.uleb128 0x49
+ 2148 0047 13       		.uleb128 0x13
+ 2149 0048 00       		.byte	0
+ 2150 0049 00       		.byte	0
+ 2151 004a 07       		.uleb128 0x7
+ 2152 004b 0F       		.uleb128 0xf
+ 2153 004c 00       		.byte	0
+ 2154 004d 0B       		.uleb128 0xb
+ 2155 004e 0B       		.uleb128 0xb
+ 2156 004f 49       		.uleb128 0x49
+ 2157 0050 13       		.uleb128 0x13
+ 2158 0051 00       		.byte	0
+ 2159 0052 00       		.byte	0
+ 2160 0053 08       		.uleb128 0x8
+ 2161 0054 26       		.uleb128 0x26
+ 2162 0055 00       		.byte	0
+ 2163 0056 49       		.uleb128 0x49
+ 2164 0057 13       		.uleb128 0x13
+ 2165 0058 00       		.byte	0
+ 2166 0059 00       		.byte	0
+ 2167 005a 09       		.uleb128 0x9
+ 2168 005b 13       		.uleb128 0x13
+ 2169 005c 01       		.byte	0x1
+ 2170 005d 0B       		.uleb128 0xb
+ 2171 005e 0B       		.uleb128 0xb
+ 2172 005f 3A       		.uleb128 0x3a
+ 2173 0060 0B       		.uleb128 0xb
+ 2174 0061 3B       		.uleb128 0x3b
+ 2175 0062 0B       		.uleb128 0xb
+ 2176 0063 01       		.uleb128 0x1
+ 2177 0064 13       		.uleb128 0x13
+ 2178 0065 00       		.byte	0
+ 2179 0066 00       		.byte	0
+ 2180 0067 0A       		.uleb128 0xa
+ 2181 0068 0D       		.uleb128 0xd
+ 2182 0069 00       		.byte	0
+ 2183 006a 03       		.uleb128 0x3
+ 2184 006b 0E       		.uleb128 0xe
+ 2185 006c 3A       		.uleb128 0x3a
+ 2186 006d 0B       		.uleb128 0xb
+ 2187 006e 3B       		.uleb128 0x3b
+ 2188 006f 0B       		.uleb128 0xb
+ 2189 0070 49       		.uleb128 0x49
+ 2190 0071 13       		.uleb128 0x13
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 47
+
+
+ 2191 0072 38       		.uleb128 0x38
+ 2192 0073 0B       		.uleb128 0xb
+ 2193 0074 00       		.byte	0
+ 2194 0075 00       		.byte	0
+ 2195 0076 0B       		.uleb128 0xb
+ 2196 0077 2E       		.uleb128 0x2e
+ 2197 0078 01       		.byte	0x1
+ 2198 0079 3F       		.uleb128 0x3f
+ 2199 007a 19       		.uleb128 0x19
+ 2200 007b 03       		.uleb128 0x3
+ 2201 007c 0E       		.uleb128 0xe
+ 2202 007d 3A       		.uleb128 0x3a
+ 2203 007e 0B       		.uleb128 0xb
+ 2204 007f 3B       		.uleb128 0x3b
+ 2205 0080 0B       		.uleb128 0xb
+ 2206 0081 27       		.uleb128 0x27
+ 2207 0082 19       		.uleb128 0x19
+ 2208 0083 11       		.uleb128 0x11
+ 2209 0084 01       		.uleb128 0x1
+ 2210 0085 12       		.uleb128 0x12
+ 2211 0086 06       		.uleb128 0x6
+ 2212 0087 40       		.uleb128 0x40
+ 2213 0088 18       		.uleb128 0x18
+ 2214 0089 9742     		.uleb128 0x2117
+ 2215 008b 19       		.uleb128 0x19
+ 2216 008c 01       		.uleb128 0x1
+ 2217 008d 13       		.uleb128 0x13
+ 2218 008e 00       		.byte	0
+ 2219 008f 00       		.byte	0
+ 2220 0090 0C       		.uleb128 0xc
+ 2221 0091 898201   		.uleb128 0x4109
+ 2222 0094 00       		.byte	0
+ 2223 0095 11       		.uleb128 0x11
+ 2224 0096 01       		.uleb128 0x1
+ 2225 0097 31       		.uleb128 0x31
+ 2226 0098 13       		.uleb128 0x13
+ 2227 0099 00       		.byte	0
+ 2228 009a 00       		.byte	0
+ 2229 009b 0D       		.uleb128 0xd
+ 2230 009c 2E       		.uleb128 0x2e
+ 2231 009d 01       		.byte	0x1
+ 2232 009e 03       		.uleb128 0x3
+ 2233 009f 0E       		.uleb128 0xe
+ 2234 00a0 3A       		.uleb128 0x3a
+ 2235 00a1 0B       		.uleb128 0xb
+ 2236 00a2 3B       		.uleb128 0x3b
+ 2237 00a3 0B       		.uleb128 0xb
+ 2238 00a4 27       		.uleb128 0x27
+ 2239 00a5 19       		.uleb128 0x19
+ 2240 00a6 49       		.uleb128 0x49
+ 2241 00a7 13       		.uleb128 0x13
+ 2242 00a8 11       		.uleb128 0x11
+ 2243 00a9 01       		.uleb128 0x1
+ 2244 00aa 12       		.uleb128 0x12
+ 2245 00ab 06       		.uleb128 0x6
+ 2246 00ac 40       		.uleb128 0x40
+ 2247 00ad 18       		.uleb128 0x18
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 48
+
+
+ 2248 00ae 9742     		.uleb128 0x2117
+ 2249 00b0 19       		.uleb128 0x19
+ 2250 00b1 01       		.uleb128 0x1
+ 2251 00b2 13       		.uleb128 0x13
+ 2252 00b3 00       		.byte	0
+ 2253 00b4 00       		.byte	0
+ 2254 00b5 0E       		.uleb128 0xe
+ 2255 00b6 05       		.uleb128 0x5
+ 2256 00b7 00       		.byte	0
+ 2257 00b8 03       		.uleb128 0x3
+ 2258 00b9 0E       		.uleb128 0xe
+ 2259 00ba 3A       		.uleb128 0x3a
+ 2260 00bb 0B       		.uleb128 0xb
+ 2261 00bc 3B       		.uleb128 0x3b
+ 2262 00bd 0B       		.uleb128 0xb
+ 2263 00be 49       		.uleb128 0x49
+ 2264 00bf 13       		.uleb128 0x13
+ 2265 00c0 02       		.uleb128 0x2
+ 2266 00c1 17       		.uleb128 0x17
+ 2267 00c2 00       		.byte	0
+ 2268 00c3 00       		.byte	0
+ 2269 00c4 0F       		.uleb128 0xf
+ 2270 00c5 34       		.uleb128 0x34
+ 2271 00c6 00       		.byte	0
+ 2272 00c7 03       		.uleb128 0x3
+ 2273 00c8 0E       		.uleb128 0xe
+ 2274 00c9 3A       		.uleb128 0x3a
+ 2275 00ca 0B       		.uleb128 0xb
+ 2276 00cb 3B       		.uleb128 0x3b
+ 2277 00cc 0B       		.uleb128 0xb
+ 2278 00cd 49       		.uleb128 0x49
+ 2279 00ce 13       		.uleb128 0x13
+ 2280 00cf 02       		.uleb128 0x2
+ 2281 00d0 18       		.uleb128 0x18
+ 2282 00d1 00       		.byte	0
+ 2283 00d2 00       		.byte	0
+ 2284 00d3 10       		.uleb128 0x10
+ 2285 00d4 34       		.uleb128 0x34
+ 2286 00d5 00       		.byte	0
+ 2287 00d6 03       		.uleb128 0x3
+ 2288 00d7 0E       		.uleb128 0xe
+ 2289 00d8 3A       		.uleb128 0x3a
+ 2290 00d9 0B       		.uleb128 0xb
+ 2291 00da 3B       		.uleb128 0x3b
+ 2292 00db 0B       		.uleb128 0xb
+ 2293 00dc 49       		.uleb128 0x49
+ 2294 00dd 13       		.uleb128 0x13
+ 2295 00de 02       		.uleb128 0x2
+ 2296 00df 17       		.uleb128 0x17
+ 2297 00e0 00       		.byte	0
+ 2298 00e1 00       		.byte	0
+ 2299 00e2 11       		.uleb128 0x11
+ 2300 00e3 898201   		.uleb128 0x4109
+ 2301 00e6 01       		.byte	0x1
+ 2302 00e7 11       		.uleb128 0x11
+ 2303 00e8 01       		.uleb128 0x1
+ 2304 00e9 31       		.uleb128 0x31
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 49
+
+
+ 2305 00ea 13       		.uleb128 0x13
+ 2306 00eb 01       		.uleb128 0x1
+ 2307 00ec 13       		.uleb128 0x13
+ 2308 00ed 00       		.byte	0
+ 2309 00ee 00       		.byte	0
+ 2310 00ef 12       		.uleb128 0x12
+ 2311 00f0 8A8201   		.uleb128 0x410a
+ 2312 00f3 00       		.byte	0
+ 2313 00f4 02       		.uleb128 0x2
+ 2314 00f5 18       		.uleb128 0x18
+ 2315 00f6 9142     		.uleb128 0x2111
+ 2316 00f8 18       		.uleb128 0x18
+ 2317 00f9 00       		.byte	0
+ 2318 00fa 00       		.byte	0
+ 2319 00fb 13       		.uleb128 0x13
+ 2320 00fc 898201   		.uleb128 0x4109
+ 2321 00ff 01       		.byte	0x1
+ 2322 0100 11       		.uleb128 0x11
+ 2323 0101 01       		.uleb128 0x1
+ 2324 0102 31       		.uleb128 0x31
+ 2325 0103 13       		.uleb128 0x13
+ 2326 0104 00       		.byte	0
+ 2327 0105 00       		.byte	0
+ 2328 0106 14       		.uleb128 0x14
+ 2329 0107 01       		.uleb128 0x1
+ 2330 0108 01       		.byte	0x1
+ 2331 0109 49       		.uleb128 0x49
+ 2332 010a 13       		.uleb128 0x13
+ 2333 010b 01       		.uleb128 0x1
+ 2334 010c 13       		.uleb128 0x13
+ 2335 010d 00       		.byte	0
+ 2336 010e 00       		.byte	0
+ 2337 010f 15       		.uleb128 0x15
+ 2338 0110 21       		.uleb128 0x21
+ 2339 0111 00       		.byte	0
+ 2340 0112 49       		.uleb128 0x49
+ 2341 0113 13       		.uleb128 0x13
+ 2342 0114 2F       		.uleb128 0x2f
+ 2343 0115 0B       		.uleb128 0xb
+ 2344 0116 00       		.byte	0
+ 2345 0117 00       		.byte	0
+ 2346 0118 16       		.uleb128 0x16
+ 2347 0119 2E       		.uleb128 0x2e
+ 2348 011a 01       		.byte	0x1
+ 2349 011b 03       		.uleb128 0x3
+ 2350 011c 0E       		.uleb128 0xe
+ 2351 011d 3A       		.uleb128 0x3a
+ 2352 011e 0B       		.uleb128 0xb
+ 2353 011f 3B       		.uleb128 0x3b
+ 2354 0120 0B       		.uleb128 0xb
+ 2355 0121 27       		.uleb128 0x27
+ 2356 0122 19       		.uleb128 0x19
+ 2357 0123 11       		.uleb128 0x11
+ 2358 0124 01       		.uleb128 0x1
+ 2359 0125 12       		.uleb128 0x12
+ 2360 0126 06       		.uleb128 0x6
+ 2361 0127 40       		.uleb128 0x40
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 50
+
+
+ 2362 0128 18       		.uleb128 0x18
+ 2363 0129 9742     		.uleb128 0x2117
+ 2364 012b 19       		.uleb128 0x19
+ 2365 012c 01       		.uleb128 0x1
+ 2366 012d 13       		.uleb128 0x13
+ 2367 012e 00       		.byte	0
+ 2368 012f 00       		.byte	0
+ 2369 0130 17       		.uleb128 0x17
+ 2370 0131 34       		.uleb128 0x34
+ 2371 0132 00       		.byte	0
+ 2372 0133 03       		.uleb128 0x3
+ 2373 0134 08       		.uleb128 0x8
+ 2374 0135 3A       		.uleb128 0x3a
+ 2375 0136 0B       		.uleb128 0xb
+ 2376 0137 3B       		.uleb128 0x3b
+ 2377 0138 0B       		.uleb128 0xb
+ 2378 0139 49       		.uleb128 0x49
+ 2379 013a 13       		.uleb128 0x13
+ 2380 013b 02       		.uleb128 0x2
+ 2381 013c 18       		.uleb128 0x18
+ 2382 013d 00       		.byte	0
+ 2383 013e 00       		.byte	0
+ 2384 013f 18       		.uleb128 0x18
+ 2385 0140 0B       		.uleb128 0xb
+ 2386 0141 01       		.byte	0x1
+ 2387 0142 11       		.uleb128 0x11
+ 2388 0143 01       		.uleb128 0x1
+ 2389 0144 12       		.uleb128 0x12
+ 2390 0145 06       		.uleb128 0x6
+ 2391 0146 01       		.uleb128 0x1
+ 2392 0147 13       		.uleb128 0x13
+ 2393 0148 00       		.byte	0
+ 2394 0149 00       		.byte	0
+ 2395 014a 19       		.uleb128 0x19
+ 2396 014b 2E       		.uleb128 0x2e
+ 2397 014c 01       		.byte	0x1
+ 2398 014d 3F       		.uleb128 0x3f
+ 2399 014e 19       		.uleb128 0x19
+ 2400 014f 03       		.uleb128 0x3
+ 2401 0150 0E       		.uleb128 0xe
+ 2402 0151 3A       		.uleb128 0x3a
+ 2403 0152 0B       		.uleb128 0xb
+ 2404 0153 3B       		.uleb128 0x3b
+ 2405 0154 0B       		.uleb128 0xb
+ 2406 0155 27       		.uleb128 0x27
+ 2407 0156 19       		.uleb128 0x19
+ 2408 0157 49       		.uleb128 0x49
+ 2409 0158 13       		.uleb128 0x13
+ 2410 0159 8701     		.uleb128 0x87
+ 2411 015b 19       		.uleb128 0x19
+ 2412 015c 11       		.uleb128 0x11
+ 2413 015d 01       		.uleb128 0x1
+ 2414 015e 12       		.uleb128 0x12
+ 2415 015f 06       		.uleb128 0x6
+ 2416 0160 40       		.uleb128 0x40
+ 2417 0161 18       		.uleb128 0x18
+ 2418 0162 9742     		.uleb128 0x2117
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 51
+
+
+ 2419 0164 19       		.uleb128 0x19
+ 2420 0165 01       		.uleb128 0x1
+ 2421 0166 13       		.uleb128 0x13
+ 2422 0167 00       		.byte	0
+ 2423 0168 00       		.byte	0
+ 2424 0169 1A       		.uleb128 0x1a
+ 2425 016a 34       		.uleb128 0x34
+ 2426 016b 00       		.byte	0
+ 2427 016c 03       		.uleb128 0x3
+ 2428 016d 08       		.uleb128 0x8
+ 2429 016e 3A       		.uleb128 0x3a
+ 2430 016f 0B       		.uleb128 0xb
+ 2431 0170 3B       		.uleb128 0x3b
+ 2432 0171 0B       		.uleb128 0xb
+ 2433 0172 49       		.uleb128 0x49
+ 2434 0173 13       		.uleb128 0x13
+ 2435 0174 02       		.uleb128 0x2
+ 2436 0175 17       		.uleb128 0x17
+ 2437 0176 00       		.byte	0
+ 2438 0177 00       		.byte	0
+ 2439 0178 1B       		.uleb128 0x1b
+ 2440 0179 34       		.uleb128 0x34
+ 2441 017a 00       		.byte	0
+ 2442 017b 03       		.uleb128 0x3
+ 2443 017c 0E       		.uleb128 0xe
+ 2444 017d 3A       		.uleb128 0x3a
+ 2445 017e 0B       		.uleb128 0xb
+ 2446 017f 3B       		.uleb128 0x3b
+ 2447 0180 05       		.uleb128 0x5
+ 2448 0181 49       		.uleb128 0x49
+ 2449 0182 13       		.uleb128 0x13
+ 2450 0183 3F       		.uleb128 0x3f
+ 2451 0184 19       		.uleb128 0x19
+ 2452 0185 3C       		.uleb128 0x3c
+ 2453 0186 19       		.uleb128 0x19
+ 2454 0187 00       		.byte	0
+ 2455 0188 00       		.byte	0
+ 2456 0189 1C       		.uleb128 0x1c
+ 2457 018a 2E       		.uleb128 0x2e
+ 2458 018b 00       		.byte	0
+ 2459 018c 3F       		.uleb128 0x3f
+ 2460 018d 19       		.uleb128 0x19
+ 2461 018e 3C       		.uleb128 0x3c
+ 2462 018f 19       		.uleb128 0x19
+ 2463 0190 6E       		.uleb128 0x6e
+ 2464 0191 0E       		.uleb128 0xe
+ 2465 0192 03       		.uleb128 0x3
+ 2466 0193 0E       		.uleb128 0xe
+ 2467 0194 3A       		.uleb128 0x3a
+ 2468 0195 0B       		.uleb128 0xb
+ 2469 0196 3B       		.uleb128 0x3b
+ 2470 0197 0B       		.uleb128 0xb
+ 2471 0198 00       		.byte	0
+ 2472 0199 00       		.byte	0
+ 2473 019a 00       		.byte	0
+ 2474              		.section	.debug_loc,"",%progbits
+ 2475              	.Ldebug_loc0:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 52
+
+
+ 2476              	.LLST0:
+ 2477 0000 00000000 		.4byte	.LVL1
+ 2478 0004 1A000000 		.4byte	.LVL3
+ 2479 0008 0100     		.2byte	0x1
+ 2480 000a 50       		.byte	0x50
+ 2481 000b 1A000000 		.4byte	.LVL3
+ 2482 000f 68000000 		.4byte	.LFE65
+ 2483 0013 0400     		.2byte	0x4
+ 2484 0015 F3       		.byte	0xf3
+ 2485 0016 01       		.uleb128 0x1
+ 2486 0017 50       		.byte	0x50
+ 2487 0018 9F       		.byte	0x9f
+ 2488 0019 00000000 		.4byte	0
+ 2489 001d 00000000 		.4byte	0
+ 2490              	.LLST1:
+ 2491 0021 10000000 		.4byte	.LVL2
+ 2492 0025 5C000000 		.4byte	.LVL9
+ 2493 0029 0100     		.2byte	0x1
+ 2494 002b 56       		.byte	0x56
+ 2495 002c 00000000 		.4byte	0
+ 2496 0030 00000000 		.4byte	0
+ 2497              	.LLST2:
+ 2498 0034 2C000000 		.4byte	.LVL4
+ 2499 0038 31000000 		.4byte	.LVL5-1
+ 2500 003c 0100     		.2byte	0x1
+ 2501 003e 50       		.byte	0x50
+ 2502 003f 31000000 		.4byte	.LVL5-1
+ 2503 0043 5C000000 		.4byte	.LVL9
+ 2504 0047 3700     		.2byte	0x37
+ 2505 0049 76       		.byte	0x76
+ 2506 004a 00       		.sleb128 0
+ 2507 004b 0A       		.byte	0xa
+ 2508 004c E803     		.2byte	0x3e8
+ 2509 004e 1E       		.byte	0x1e
+ 2510 004f 76       		.byte	0x76
+ 2511 0050 00       		.sleb128 0
+ 2512 0051 0A       		.byte	0xa
+ 2513 0052 E803     		.2byte	0x3e8
+ 2514 0054 1E       		.byte	0x1e
+ 2515 0055 F7       		.byte	0xf7
+ 2516 0056 33       		.uleb128 0x33
+ 2517 0057 F7       		.byte	0xf7
+ 2518 0058 25       		.uleb128 0x25
+ 2519 0059 F4       		.byte	0xf4
+ 2520 005a 25       		.uleb128 0x25
+ 2521 005b 08       		.byte	0x8
+ 2522 005c B7600BB6 		.8byte	0xffffffffb60b60b7
+ 2522      FFFFFFFF 
+ 2523 0064 1E       		.byte	0x1e
+ 2524 0065 08       		.byte	0x8
+ 2525 0066 20       		.byte	0x20
+ 2526 0067 F7       		.byte	0xf7
+ 2527 0068 25       		.uleb128 0x25
+ 2528 0069 25       		.byte	0x25
+ 2529 006a F7       		.byte	0xf7
+ 2530 006b 2C       		.uleb128 0x2c
+ 2531 006c 22       		.byte	0x22
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 53
+
+
+ 2532 006d 37       		.byte	0x37
+ 2533 006e 26       		.byte	0x26
+ 2534 006f 76       		.byte	0x76
+ 2535 0070 00       		.sleb128 0
+ 2536 0071 0A       		.byte	0xa
+ 2537 0072 E803     		.2byte	0x3e8
+ 2538 0074 1E       		.byte	0x1e
+ 2539 0075 4F       		.byte	0x4f
+ 2540 0076 26       		.byte	0x26
+ 2541 0077 1C       		.byte	0x1c
+ 2542 0078 0A       		.byte	0xa
+ 2543 0079 FFFF     		.2byte	0xffff
+ 2544 007b 1A       		.byte	0x1a
+ 2545 007c 23       		.byte	0x23
+ 2546 007d E807     		.uleb128 0x3e8
+ 2547 007f 9F       		.byte	0x9f
+ 2548 0080 00000000 		.4byte	0
+ 2549 0084 00000000 		.4byte	0
+ 2550              	.LLST3:
+ 2551 0088 36000000 		.4byte	.LVL6
+ 2552 008c 5C000000 		.4byte	.LVL9
+ 2553 0090 0100     		.2byte	0x1
+ 2554 0092 58       		.byte	0x58
+ 2555 0093 5C000000 		.4byte	.LVL9
+ 2556 0097 68000000 		.4byte	.LFE65
+ 2557 009b 0100     		.2byte	0x1
+ 2558 009d 50       		.byte	0x50
+ 2559 009e 00000000 		.4byte	0
+ 2560 00a2 00000000 		.4byte	0
+ 2561              	.LLST4:
+ 2562 00a6 00000000 		.4byte	.LVL10
+ 2563 00aa 0D000000 		.4byte	.LVL11-1
+ 2564 00ae 0100     		.2byte	0x1
+ 2565 00b0 50       		.byte	0x50
+ 2566 00b1 0D000000 		.4byte	.LVL11-1
+ 2567 00b5 26000000 		.4byte	.LVL15
+ 2568 00b9 0100     		.2byte	0x1
+ 2569 00bb 54       		.byte	0x54
+ 2570 00bc 26000000 		.4byte	.LVL15
+ 2571 00c0 BC000000 		.4byte	.LFE66
+ 2572 00c4 0400     		.2byte	0x4
+ 2573 00c6 F3       		.byte	0xf3
+ 2574 00c7 01       		.uleb128 0x1
+ 2575 00c8 50       		.byte	0x50
+ 2576 00c9 9F       		.byte	0x9f
+ 2577 00ca 00000000 		.4byte	0
+ 2578 00ce 00000000 		.4byte	0
+ 2579              	.LLST5:
+ 2580 00d2 26000000 		.4byte	.LVL15
+ 2581 00d6 74000000 		.4byte	.LVL29
+ 2582 00da 0100     		.2byte	0x1
+ 2583 00dc 54       		.byte	0x54
+ 2584 00dd 00000000 		.4byte	0
+ 2585 00e1 00000000 		.4byte	0
+ 2586              	.LLST6:
+ 2587 00e5 10000000 		.4byte	.LVL12
+ 2588 00e9 12000000 		.4byte	.LVL13
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 54
+
+
+ 2589 00ed 0100     		.2byte	0x1
+ 2590 00ef 50       		.byte	0x50
+ 2591 00f0 12000000 		.4byte	.LVL13
+ 2592 00f4 9E000000 		.4byte	.LVL34
+ 2593 00f8 0100     		.2byte	0x1
+ 2594 00fa 55       		.byte	0x55
+ 2595 00fb 00000000 		.4byte	0
+ 2596 00ff 00000000 		.4byte	0
+ 2597              	.LLST7:
+ 2598 0103 30000000 		.4byte	.LVL16
+ 2599 0107 3C000000 		.4byte	.LVL17
+ 2600 010b 0100     		.2byte	0x1
+ 2601 010d 50       		.byte	0x50
+ 2602 010e 42000000 		.4byte	.LVL19
+ 2603 0112 48000000 		.4byte	.LVL20
+ 2604 0116 0100     		.2byte	0x1
+ 2605 0118 50       		.byte	0x50
+ 2606 0119 4E000000 		.4byte	.LVL22
+ 2607 011d 5A000000 		.4byte	.LVL23
+ 2608 0121 0100     		.2byte	0x1
+ 2609 0123 50       		.byte	0x50
+ 2610 0124 5A000000 		.4byte	.LVL23
+ 2611 0128 5D000000 		.4byte	.LVL24-1
+ 2612 012c 0300     		.2byte	0x3
+ 2613 012e 72       		.byte	0x72
+ 2614 012f 01       		.sleb128 1
+ 2615 0130 9F       		.byte	0x9f
+ 2616 0131 60000000 		.4byte	.LVL25
+ 2617 0135 6C000000 		.4byte	.LVL26
+ 2618 0139 0100     		.2byte	0x1
+ 2619 013b 50       		.byte	0x50
+ 2620 013c 6C000000 		.4byte	.LVL26
+ 2621 0140 6F000000 		.4byte	.LVL27-1
+ 2622 0144 0300     		.2byte	0x3
+ 2623 0146 72       		.byte	0x72
+ 2624 0147 01       		.sleb128 1
+ 2625 0148 9F       		.byte	0x9f
+ 2626 0149 72000000 		.4byte	.LVL28
+ 2627 014d 84000000 		.4byte	.LVL30
+ 2628 0151 0100     		.2byte	0x1
+ 2629 0153 50       		.byte	0x50
+ 2630 0154 84000000 		.4byte	.LVL30
+ 2631 0158 87000000 		.4byte	.LVL31-1
+ 2632 015c 0200     		.2byte	0x2
+ 2633 015e 72       		.byte	0x72
+ 2634 015f 08       		.sleb128 8
+ 2635 0160 00000000 		.4byte	0
+ 2636 0164 00000000 		.4byte	0
+ 2637              	.LLST8:
+ 2638 0168 00000000 		.4byte	.LVL35
+ 2639 016c 0F000000 		.4byte	.LVL37-1
+ 2640 0170 0100     		.2byte	0x1
+ 2641 0172 50       		.byte	0x50
+ 2642 0173 0F000000 		.4byte	.LVL37-1
+ 2643 0177 B2000000 		.4byte	.LVL51
+ 2644 017b 0100     		.2byte	0x1
+ 2645 017d 54       		.byte	0x54
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 55
+
+
+ 2646 017e B2000000 		.4byte	.LVL51
+ 2647 0182 08010000 		.4byte	.LVL62
+ 2648 0186 0300     		.2byte	0x3
+ 2649 0188 74       		.byte	0x74
+ 2650 0189 7C       		.sleb128 -4
+ 2651 018a 9F       		.byte	0x9f
+ 2652 018b 08010000 		.4byte	.LVL62
+ 2653 018f 44010000 		.4byte	.LFE67
+ 2654 0193 0400     		.2byte	0x4
+ 2655 0195 F3       		.byte	0xf3
+ 2656 0196 01       		.uleb128 0x1
+ 2657 0197 50       		.byte	0x50
+ 2658 0198 9F       		.byte	0x9f
+ 2659 0199 00000000 		.4byte	0
+ 2660 019d 00000000 		.4byte	0
+ 2661              	.LLST9:
+ 2662 01a1 00000000 		.4byte	.LVL35
+ 2663 01a5 0C000000 		.4byte	.LVL36
+ 2664 01a9 0100     		.2byte	0x1
+ 2665 01ab 51       		.byte	0x51
+ 2666 01ac 0C000000 		.4byte	.LVL36
+ 2667 01b0 44010000 		.4byte	.LFE67
+ 2668 01b4 0400     		.2byte	0x4
+ 2669 01b6 F3       		.byte	0xf3
+ 2670 01b7 01       		.uleb128 0x1
+ 2671 01b8 51       		.byte	0x51
+ 2672 01b9 9F       		.byte	0x9f
+ 2673 01ba 00000000 		.4byte	0
+ 2674 01be 00000000 		.4byte	0
+ 2675              	.LLST10:
+ 2676 01c2 00000000 		.4byte	.LVL35
+ 2677 01c6 0F000000 		.4byte	.LVL37-1
+ 2678 01ca 0100     		.2byte	0x1
+ 2679 01cc 52       		.byte	0x52
+ 2680 01cd 0F000000 		.4byte	.LVL37-1
+ 2681 01d1 44010000 		.4byte	.LFE67
+ 2682 01d5 0400     		.2byte	0x4
+ 2683 01d7 F3       		.byte	0xf3
+ 2684 01d8 01       		.uleb128 0x1
+ 2685 01d9 52       		.byte	0x52
+ 2686 01da 9F       		.byte	0x9f
+ 2687 01db 00000000 		.4byte	0
+ 2688 01df 00000000 		.4byte	0
+ 2689              	.LLST11:
+ 2690 01e3 B2000000 		.4byte	.LVL51
+ 2691 01e7 08010000 		.4byte	.LVL62
+ 2692 01eb 0100     		.2byte	0x1
+ 2693 01ed 54       		.byte	0x54
+ 2694 01ee 00000000 		.4byte	0
+ 2695 01f2 00000000 		.4byte	0
+ 2696              	.LLST12:
+ 2697 01f6 BC000000 		.4byte	.LVL52
+ 2698 01fa D0000000 		.4byte	.LVL53
+ 2699 01fe 0100     		.2byte	0x1
+ 2700 0200 50       		.byte	0x50
+ 2701 0201 D6000000 		.4byte	.LVL55
+ 2702 0205 DA000000 		.4byte	.LVL56
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 56
+
+
+ 2703 0209 0100     		.2byte	0x1
+ 2704 020b 50       		.byte	0x50
+ 2705 020c E0000000 		.4byte	.LVL58
+ 2706 0210 E8000000 		.4byte	.LVL59
+ 2707 0214 0100     		.2byte	0x1
+ 2708 0216 50       		.byte	0x50
+ 2709 0217 00000000 		.4byte	0
+ 2710 021b 00000000 		.4byte	0
+ 2711              	.LLST13:
+ 2712 021f FC000000 		.4byte	.LVL60
+ 2713 0223 01010000 		.4byte	.LVL61-1
+ 2714 0227 0100     		.2byte	0x1
+ 2715 0229 50       		.byte	0x50
+ 2716 022a 00000000 		.4byte	0
+ 2717 022e 00000000 		.4byte	0
+ 2718              	.LLST14:
+ 2719 0232 06000000 		.4byte	.LVL63
+ 2720 0236 3A000000 		.4byte	.LVL71
+ 2721 023a 0200     		.2byte	0x2
+ 2722 023c 30       		.byte	0x30
+ 2723 023d 9F       		.byte	0x9f
+ 2724 023e 3A000000 		.4byte	.LVL71
+ 2725 0242 42000000 		.4byte	.LVL73
+ 2726 0246 0100     		.2byte	0x1
+ 2727 0248 5A       		.byte	0x5a
+ 2728 0249 A8000000 		.4byte	.LVL92
+ 2729 024d B0000000 		.4byte	.LVL94
+ 2730 0251 0100     		.2byte	0x1
+ 2731 0253 55       		.byte	0x55
+ 2732 0254 B0000000 		.4byte	.LVL94
+ 2733 0258 6C010000 		.4byte	.LFE68
+ 2734 025c 0100     		.2byte	0x1
+ 2735 025e 5A       		.byte	0x5a
+ 2736 025f 00000000 		.4byte	0
+ 2737 0263 00000000 		.4byte	0
+ 2738              	.LLST15:
+ 2739 0267 06000000 		.4byte	.LVL63
+ 2740 026b 3A000000 		.4byte	.LVL71
+ 2741 026f 0200     		.2byte	0x2
+ 2742 0271 30       		.byte	0x30
+ 2743 0272 9F       		.byte	0x9f
+ 2744 0273 3A000000 		.4byte	.LVL71
+ 2745 0277 6C010000 		.4byte	.LFE68
+ 2746 027b 0100     		.2byte	0x1
+ 2747 027d 5B       		.byte	0x5b
+ 2748 027e 00000000 		.4byte	0
+ 2749 0282 00000000 		.4byte	0
+ 2750              	.LLST16:
+ 2751 0286 3A000000 		.4byte	.LVL71
+ 2752 028a 3E000000 		.4byte	.LVL72
+ 2753 028e 0100     		.2byte	0x1
+ 2754 0290 55       		.byte	0x55
+ 2755 0291 42000000 		.4byte	.LVL73
+ 2756 0295 6C010000 		.4byte	.LFE68
+ 2757 0299 0100     		.2byte	0x1
+ 2758 029b 55       		.byte	0x55
+ 2759 029c 00000000 		.4byte	0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 57
+
+
+ 2760 02a0 00000000 		.4byte	0
+ 2761              	.LLST17:
+ 2762 02a4 20000000 		.4byte	.LVL69
+ 2763 02a8 4E000000 		.4byte	.LVL76
+ 2764 02ac 0100     		.2byte	0x1
+ 2765 02ae 57       		.byte	0x57
+ 2766 02af 50000000 		.4byte	.LVL77
+ 2767 02b3 6C010000 		.4byte	.LFE68
+ 2768 02b7 0100     		.2byte	0x1
+ 2769 02b9 57       		.byte	0x57
+ 2770 02ba 00000000 		.4byte	0
+ 2771 02be 00000000 		.4byte	0
+ 2772              	.LLST18:
+ 2773 02c2 20000000 		.4byte	.LVL69
+ 2774 02c6 3A000000 		.4byte	.LVL71
+ 2775 02ca 0100     		.2byte	0x1
+ 2776 02cc 57       		.byte	0x57
+ 2777 02cd 3A000000 		.4byte	.LVL71
+ 2778 02d1 5C000000 		.4byte	.LVL78
+ 2779 02d5 0100     		.2byte	0x1
+ 2780 02d7 59       		.byte	0x59
+ 2781 02d8 5C000000 		.4byte	.LVL78
+ 2782 02dc 9E000000 		.4byte	.LVL91
+ 2783 02e0 0100     		.2byte	0x1
+ 2784 02e2 54       		.byte	0x54
+ 2785 02e3 9E000000 		.4byte	.LVL91
+ 2786 02e7 6C010000 		.4byte	.LFE68
+ 2787 02eb 0100     		.2byte	0x1
+ 2788 02ed 59       		.byte	0x59
+ 2789 02ee 00000000 		.4byte	0
+ 2790 02f2 00000000 		.4byte	0
+ 2791              	.LLST19:
+ 2792 02f6 48000000 		.4byte	.LVL75
+ 2793 02fa 66000000 		.4byte	.LVL80
+ 2794 02fe 0100     		.2byte	0x1
+ 2795 0300 50       		.byte	0x50
+ 2796 0301 72000000 		.4byte	.LVL82
+ 2797 0305 7C000000 		.4byte	.LVL83
+ 2798 0309 0100     		.2byte	0x1
+ 2799 030b 50       		.byte	0x50
+ 2800 030c 84000000 		.4byte	.LVL85
+ 2801 0310 86000000 		.4byte	.LVL86
+ 2802 0314 0100     		.2byte	0x1
+ 2803 0316 50       		.byte	0x50
+ 2804 0317 9C000000 		.4byte	.LVL90
+ 2805 031b 9E000000 		.4byte	.LVL91
+ 2806 031f 0100     		.2byte	0x1
+ 2807 0321 50       		.byte	0x50
+ 2808 0322 00000000 		.4byte	0
+ 2809 0326 00000000 		.4byte	0
+ 2810              	.LLST20:
+ 2811 032a 06000000 		.4byte	.LVL63
+ 2812 032e 3A000000 		.4byte	.LVL71
+ 2813 0332 0200     		.2byte	0x2
+ 2814 0334 30       		.byte	0x30
+ 2815 0335 9F       		.byte	0x9f
+ 2816 0336 3A000000 		.4byte	.LVL71
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 58
+
+
+ 2817 033a 64000000 		.4byte	.LVL79
+ 2818 033e 0100     		.2byte	0x1
+ 2819 0340 58       		.byte	0x58
+ 2820 0341 64000000 		.4byte	.LVL79
+ 2821 0345 72000000 		.4byte	.LVL82
+ 2822 0349 0200     		.2byte	0x2
+ 2823 034b 30       		.byte	0x30
+ 2824 034c 9F       		.byte	0x9f
+ 2825 034d 72000000 		.4byte	.LVL82
+ 2826 0351 84000000 		.4byte	.LVL85
+ 2827 0355 0100     		.2byte	0x1
+ 2828 0357 58       		.byte	0x58
+ 2829 0358 84000000 		.4byte	.LVL85
+ 2830 035c 9C000000 		.4byte	.LVL90
+ 2831 0360 0200     		.2byte	0x2
+ 2832 0362 31       		.byte	0x31
+ 2833 0363 9F       		.byte	0x9f
+ 2834 0364 9C000000 		.4byte	.LVL90
+ 2835 0368 E0000000 		.4byte	.LVL99
+ 2836 036c 0100     		.2byte	0x1
+ 2837 036e 58       		.byte	0x58
+ 2838 036f E0000000 		.4byte	.LVL99
+ 2839 0373 EA000000 		.4byte	.LVL101
+ 2840 0377 0200     		.2byte	0x2
+ 2841 0379 30       		.byte	0x30
+ 2842 037a 9F       		.byte	0x9f
+ 2843 037b EA000000 		.4byte	.LVL101
+ 2844 037f 6C010000 		.4byte	.LFE68
+ 2845 0383 0100     		.2byte	0x1
+ 2846 0385 58       		.byte	0x58
+ 2847 0386 00000000 		.4byte	0
+ 2848 038a 00000000 		.4byte	0
+ 2849              	.LLST21:
+ 2850 038e 06000000 		.4byte	.LVL63
+ 2851 0392 3A000000 		.4byte	.LVL71
+ 2852 0396 0200     		.2byte	0x2
+ 2853 0398 30       		.byte	0x30
+ 2854 0399 9F       		.byte	0x9f
+ 2855 039a 3A000000 		.4byte	.LVL71
+ 2856 039e 84000000 		.4byte	.LVL85
+ 2857 03a2 0100     		.2byte	0x1
+ 2858 03a4 56       		.byte	0x56
+ 2859 03a5 84000000 		.4byte	.LVL85
+ 2860 03a9 9C000000 		.4byte	.LVL90
+ 2861 03ad 0200     		.2byte	0x2
+ 2862 03af 30       		.byte	0x30
+ 2863 03b0 9F       		.byte	0x9f
+ 2864 03b1 9C000000 		.4byte	.LVL90
+ 2865 03b5 CA000000 		.4byte	.LVL95
+ 2866 03b9 0100     		.2byte	0x1
+ 2867 03bb 56       		.byte	0x56
+ 2868 03bc CC000000 		.4byte	.LVL96
+ 2869 03c0 6C010000 		.4byte	.LFE68
+ 2870 03c4 0100     		.2byte	0x1
+ 2871 03c6 56       		.byte	0x56
+ 2872 03c7 00000000 		.4byte	0
+ 2873 03cb 00000000 		.4byte	0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 59
+
+
+ 2874              	.LLST22:
+ 2875 03cf 06000000 		.4byte	.LVL63
+ 2876 03d3 3A000000 		.4byte	.LVL71
+ 2877 03d7 0200     		.2byte	0x2
+ 2878 03d9 30       		.byte	0x30
+ 2879 03da 9F       		.byte	0x9f
+ 2880 03db 3A000000 		.4byte	.LVL71
+ 2881 03df 92000000 		.4byte	.LVL89
+ 2882 03e3 0300     		.2byte	0x3
+ 2883 03e5 91       		.byte	0x91
+ 2884 03e6 B47F     		.sleb128 -76
+ 2885 03e8 92000000 		.4byte	.LVL89
+ 2886 03ec 9C000000 		.4byte	.LVL90
+ 2887 03f0 0100     		.2byte	0x1
+ 2888 03f2 50       		.byte	0x50
+ 2889 03f3 9C000000 		.4byte	.LVL90
+ 2890 03f7 DE000000 		.4byte	.LVL98
+ 2891 03fb 0300     		.2byte	0x3
+ 2892 03fd 91       		.byte	0x91
+ 2893 03fe B47F     		.sleb128 -76
+ 2894 0400 DE000000 		.4byte	.LVL98
+ 2895 0404 E0000000 		.4byte	.LVL99
+ 2896 0408 0100     		.2byte	0x1
+ 2897 040a 50       		.byte	0x50
+ 2898 040b E0000000 		.4byte	.LVL99
+ 2899 040f 6C010000 		.4byte	.LFE68
+ 2900 0413 0300     		.2byte	0x3
+ 2901 0415 91       		.byte	0x91
+ 2902 0416 B47F     		.sleb128 -76
+ 2903 0418 00000000 		.4byte	0
+ 2904 041c 00000000 		.4byte	0
+ 2905              	.LLST23:
+ 2906 0420 3A000000 		.4byte	.LVL71
+ 2907 0424 3E000000 		.4byte	.LVL72
+ 2908 0428 0100     		.2byte	0x1
+ 2909 042a 50       		.byte	0x50
+ 2910 042b EE000000 		.4byte	.LVL102
+ 2911 042f FC000000 		.4byte	.LVL103
+ 2912 0433 0100     		.2byte	0x1
+ 2913 0435 50       		.byte	0x50
+ 2914 0436 08010000 		.4byte	.LVL107
+ 2915 043a 1E010000 		.4byte	.LVL108
+ 2916 043e 0100     		.2byte	0x1
+ 2917 0440 50       		.byte	0x50
+ 2918 0441 26010000 		.4byte	.LVL111
+ 2919 0445 6C010000 		.4byte	.LFE68
+ 2920 0449 0100     		.2byte	0x1
+ 2921 044b 50       		.byte	0x50
+ 2922 044c 00000000 		.4byte	0
+ 2923 0450 00000000 		.4byte	0
+ 2924              	.LLST24:
+ 2925 0454 06000000 		.4byte	.LVL63
+ 2926 0458 3A000000 		.4byte	.LVL71
+ 2927 045c 0200     		.2byte	0x2
+ 2928 045e 30       		.byte	0x30
+ 2929 045f 9F       		.byte	0x9f
+ 2930 0460 3A000000 		.4byte	.LVL71
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 60
+
+
+ 2931 0464 06010000 		.4byte	.LVL106
+ 2932 0468 0300     		.2byte	0x3
+ 2933 046a 91       		.byte	0x91
+ 2934 046b B07F     		.sleb128 -80
+ 2935 046d 08010000 		.4byte	.LVL107
+ 2936 0471 24010000 		.4byte	.LVL110
+ 2937 0475 0300     		.2byte	0x3
+ 2938 0477 91       		.byte	0x91
+ 2939 0478 B07F     		.sleb128 -80
+ 2940 047a 26010000 		.4byte	.LVL111
+ 2941 047e 3A010000 		.4byte	.LVL112
+ 2942 0482 0300     		.2byte	0x3
+ 2943 0484 91       		.byte	0x91
+ 2944 0485 B07F     		.sleb128 -80
+ 2945 0487 3A010000 		.4byte	.LVL112
+ 2946 048b 6C010000 		.4byte	.LFE68
+ 2947 048f 0100     		.2byte	0x1
+ 2948 0491 53       		.byte	0x53
+ 2949 0492 00000000 		.4byte	0
+ 2950 0496 00000000 		.4byte	0
+ 2951              	.LLST25:
+ 2952 049a 06000000 		.4byte	.LVL63
+ 2953 049e 3A000000 		.4byte	.LVL71
+ 2954 04a2 0200     		.2byte	0x2
+ 2955 04a4 30       		.byte	0x30
+ 2956 04a5 9F       		.byte	0x9f
+ 2957 04a6 3A000000 		.4byte	.LVL71
+ 2958 04aa 04010000 		.4byte	.LVL105
+ 2959 04ae 0300     		.2byte	0x3
+ 2960 04b0 91       		.byte	0x91
+ 2961 04b1 AC7F     		.sleb128 -84
+ 2962 04b3 08010000 		.4byte	.LVL107
+ 2963 04b7 6C010000 		.4byte	.LFE68
+ 2964 04bb 0300     		.2byte	0x3
+ 2965 04bd 91       		.byte	0x91
+ 2966 04be AC7F     		.sleb128 -84
+ 2967 04c0 00000000 		.4byte	0
+ 2968 04c4 00000000 		.4byte	0
+ 2969              		.section	.debug_aranges,"",%progbits
+ 2970 0000 3C000000 		.4byte	0x3c
+ 2971 0004 0200     		.2byte	0x2
+ 2972 0006 00000000 		.4byte	.Ldebug_info0
+ 2973 000a 04       		.byte	0x4
+ 2974 000b 00       		.byte	0
+ 2975 000c 0000     		.2byte	0
+ 2976 000e 0000     		.2byte	0
+ 2977 0010 00000000 		.4byte	.LFB64
+ 2978 0014 14000000 		.4byte	.LFE64-.LFB64
+ 2979 0018 00000000 		.4byte	.LFB65
+ 2980 001c 68000000 		.4byte	.LFE65-.LFB65
+ 2981 0020 00000000 		.4byte	.LFB66
+ 2982 0024 BC000000 		.4byte	.LFE66-.LFB66
+ 2983 0028 00000000 		.4byte	.LFB67
+ 2984 002c 44010000 		.4byte	.LFE67-.LFB67
+ 2985 0030 00000000 		.4byte	.LFB68
+ 2986 0034 6C010000 		.4byte	.LFE68-.LFB68
+ 2987 0038 00000000 		.4byte	0
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 61
+
+
+ 2988 003c 00000000 		.4byte	0
+ 2989              		.section	.debug_ranges,"",%progbits
+ 2990              	.Ldebug_ranges0:
+ 2991 0000 00000000 		.4byte	.LFB64
+ 2992 0004 14000000 		.4byte	.LFE64
+ 2993 0008 00000000 		.4byte	.LFB65
+ 2994 000c 68000000 		.4byte	.LFE65
+ 2995 0010 00000000 		.4byte	.LFB66
+ 2996 0014 BC000000 		.4byte	.LFE66
+ 2997 0018 00000000 		.4byte	.LFB67
+ 2998 001c 44010000 		.4byte	.LFE67
+ 2999 0020 00000000 		.4byte	.LFB68
+ 3000 0024 6C010000 		.4byte	.LFE68
+ 3001 0028 00000000 		.4byte	0
+ 3002 002c 00000000 		.4byte	0
+ 3003              		.section	.debug_line,"",%progbits
+ 3004              	.Ldebug_line0:
+ 3005 0000 17030000 		.section	.debug_str,"MS",%progbits,1
+ 3005      0200E401 
+ 3005      00000201 
+ 3005      FB0E0D00 
+ 3005      01010101 
+ 3006              	.LASF40:
+ 3007 0000 73746570 		.ascii	"stepStartedMs\000"
+ 3007      53746172 
+ 3007      7465644D 
+ 3007      7300
+ 3008              	.LASF28:
+ 3009 000e 61646453 		.ascii	"addStep\000"
+ 3009      74657000 
+ 3010              	.LASF56:
+ 3011 0016 6973725F 		.ascii	"isr_Timer_ms_StartEx\000"
+ 3011      54696D65 
+ 3011      725F6D73 
+ 3011      5F537461 
+ 3011      72744578 
+ 3012              	.LASF27:
+ 3013 002b 686F6C64 		.ascii	"holdText\000"
+ 3013      54657874 
+ 3013      00
+ 3014              	.LASF4:
+ 3015 0034 73686F72 		.ascii	"short int\000"
+ 3015      7420696E 
+ 3015      7400
+ 3016              	.LASF18:
+ 3017 003e 73697A65 		.ascii	"sizetype\000"
+ 3017      74797065 
+ 3017      00
+ 3018              	.LASF65:
+ 3019 0047 73746172 		.ascii	"startStep\000"
+ 3019      74537465 
+ 3019      7000
+ 3020              	.LASF66:
+ 3021 0051 6D61696E 		.ascii	"main\000"
+ 3021      00
+ 3022              	.LASF44:
+ 3023 0056 656C6170 		.ascii	"elapsedMs\000"
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 62
+
+
+ 3023      7365644D 
+ 3023      7300
+ 3024              	.LASF54:
+ 3025 0060 7374726E 		.ascii	"strncmp\000"
+ 3025      636D7000 
+ 3026              	.LASF38:
+ 3027 0068 73746162 		.ascii	"stableButton\000"
+ 3027      6C654275 
+ 3027      74746F6E 
+ 3027      00
+ 3028              	.LASF47:
+ 3029 0075 54696D65 		.ascii	"Timer_ms_ReadStatusRegister\000"
+ 3029      725F6D73 
+ 3029      5F526561 
+ 3029      64537461 
+ 3029      74757352 
+ 3030              	.LASF60:
+ 3031 0091 55415254 		.ascii	"UART_GetChar\000"
+ 3031      5F476574 
+ 3031      43686172 
+ 3031      00
+ 3032              	.LASF50:
+ 3033 009e 55415254 		.ascii	"UART_PutString\000"
+ 3033      5F507574 
+ 3033      53747269 
+ 3033      6E6700
+ 3034              	.LASF12:
+ 3035 00ad 75696E74 		.ascii	"uint16\000"
+ 3035      313600
+ 3036              	.LASF25:
+ 3037 00b4 696E6465 		.ascii	"index\000"
+ 3037      7800
+ 3038              	.LASF11:
+ 3039 00ba 75696E74 		.ascii	"uint8\000"
+ 3039      3800
+ 3040              	.LASF24:
+ 3041 00c0 73746172 		.ascii	"startedMs\000"
+ 3041      7465644D 
+ 3041      7300
+ 3042              	.LASF63:
+ 3043 00ca 443A5C50 		.ascii	"D:\\PsOC\\Indiv_task\\Workspace\\ServoSequence.cyds"
+ 3043      734F435C 
+ 3043      496E6469 
+ 3043      765F7461 
+ 3043      736B5C57 
+ 3044 00f9 6E00     		.ascii	"n\000"
+ 3045              	.LASF30:
+ 3046 00fb 6C696E65 		.ascii	"line\000"
+ 3046      00
+ 3047              	.LASF2:
+ 3048 0100 7369676E 		.ascii	"signed char\000"
+ 3048      65642063 
+ 3048      68617200 
+ 3049              	.LASF14:
+ 3050 010c 666C6F61 		.ascii	"float\000"
+ 3050      7400
+ 3051              	.LASF8:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 63
+
+
+ 3052 0112 6C6F6E67 		.ascii	"long long int\000"
+ 3052      206C6F6E 
+ 3052      6720696E 
+ 3052      7400
+ 3053              	.LASF31:
+ 3054 0120 6175746F 		.ascii	"autoMode\000"
+ 3054      4D6F6465 
+ 3054      00
+ 3055              	.LASF6:
+ 3056 0129 6C6F6E67 		.ascii	"long int\000"
+ 3056      20696E74 
+ 3056      00
+ 3057              	.LASF7:
+ 3058 0132 6C6F6E67 		.ascii	"long unsigned int\000"
+ 3058      20756E73 
+ 3058      69676E65 
+ 3058      6420696E 
+ 3058      7400
+ 3059              	.LASF51:
+ 3060 0144 73747274 		.ascii	"strtol\000"
+ 3060      6F6C00
+ 3061              	.LASF49:
+ 3062 014b 736E7072 		.ascii	"snprintf\000"
+ 3062      696E7466 
+ 3062      00
+ 3063              	.LASF48:
+ 3064 0154 50574D5F 		.ascii	"PWM_Servo_WriteCompare\000"
+ 3064      53657276 
+ 3064      6F5F5772 
+ 3064      69746543 
+ 3064      6F6D7061 
+ 3065              	.LASF17:
+ 3066 016b 6C6F6E67 		.ascii	"long double\000"
+ 3066      20646F75 
+ 3066      626C6500 
+ 3067              	.LASF3:
+ 3068 0177 756E7369 		.ascii	"unsigned char\000"
+ 3068      676E6564 
+ 3068      20636861 
+ 3068      7200
+ 3069              	.LASF42:
+ 3070 0185 636F6D6D 		.ascii	"commandLength\000"
+ 3070      616E644C 
+ 3070      656E6774 
+ 3070      6800
+ 3071              	.LASF57:
+ 3072 0193 54696D65 		.ascii	"Timer_ms_Start\000"
+ 3072      725F6D73 
+ 3072      5F537461 
+ 3072      727400
+ 3073              	.LASF0:
+ 3074 01a2 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 3074      206C6F6E 
+ 3074      6720756E 
+ 3074      7369676E 
+ 3074      65642069 
+ 3075              	.LASF1:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 64
+
+
+ 3076 01b9 756E7369 		.ascii	"unsigned int\000"
+ 3076      676E6564 
+ 3076      20696E74 
+ 3076      00
+ 3077              	.LASF32:
+ 3078 01c6 63757272 		.ascii	"currentStep\000"
+ 3078      656E7453 
+ 3078      74657000 
+ 3079              	.LASF33:
+ 3080 01d2 61726775 		.ascii	"argument\000"
+ 3080      6D656E74 
+ 3080      00
+ 3081              	.LASF34:
+ 3082 01db 6C617374 		.ascii	"lastTickMs\000"
+ 3082      5469636B 
+ 3082      4D7300
+ 3083              	.LASF45:
+ 3084 01e6 73746570 		.ascii	"steps\000"
+ 3084      7300
+ 3085              	.LASF64:
+ 3086 01ec 54696D65 		.ascii	"TimerTickHandler\000"
+ 3086      72546963 
+ 3086      6B48616E 
+ 3086      646C6572 
+ 3086      00
+ 3087              	.LASF23:
+ 3088 01fd 70756C73 		.ascii	"pulseUs\000"
+ 3088      65557300 
+ 3089              	.LASF36:
+ 3090 0205 6E6F774D 		.ascii	"nowMs\000"
+ 3090      7300
+ 3091              	.LASF16:
+ 3092 020b 63686172 		.ascii	"char\000"
+ 3092      00
+ 3093              	.LASF43:
+ 3094 0210 636F6D6D 		.ascii	"commandTooLong\000"
+ 3094      616E6454 
+ 3094      6F6F4C6F 
+ 3094      6E6700
+ 3095              	.LASF55:
+ 3096 021f 55415254 		.ascii	"UART_Start\000"
+ 3096      5F537461 
+ 3096      727400
+ 3097              	.LASF10:
+ 3098 022a 696E7433 		.ascii	"int32_t\000"
+ 3098      325F7400 
+ 3099              	.LASF5:
+ 3100 0232 73686F72 		.ascii	"short unsigned int\000"
+ 3100      7420756E 
+ 3100      7369676E 
+ 3100      65642069 
+ 3100      6E7400
+ 3101              	.LASF46:
+ 3102 0245 73746570 		.ascii	"stepCount\000"
+ 3102      436F756E 
+ 3102      7400
+ 3103              	.LASF37:
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 65
+
+
+ 3104 024f 6C617374 		.ascii	"lastReading\000"
+ 3104      52656164 
+ 3104      696E6700 
+ 3105              	.LASF39:
+ 3106 025b 72656164 		.ascii	"reading\000"
+ 3106      696E6700 
+ 3107              	.LASF13:
+ 3108 0263 75696E74 		.ascii	"uint32\000"
+ 3108      333200
+ 3109              	.LASF62:
+ 3110 026a 6D61696E 		.ascii	"main.c\000"
+ 3110      2E6300
+ 3111              	.LASF22:
+ 3112 0271 6D657373 		.ascii	"message\000"
+ 3112      61676500 
+ 3113              	.LASF15:
+ 3114 0279 646F7562 		.ascii	"double\000"
+ 3114      6C6500
+ 3115              	.LASF59:
+ 3116 0280 50696E5F 		.ascii	"Pin_Button_Read\000"
+ 3116      42757474 
+ 3116      6F6E5F52 
+ 3116      65616400 
+ 3117              	.LASF21:
+ 3118 0290 53657276 		.ascii	"ServoStep\000"
+ 3118      6F537465 
+ 3118      7000
+ 3119              	.LASF9:
+ 3120 029a 5F5F696E 		.ascii	"__int32_t\000"
+ 3120      7433325F 
+ 3120      7400
+ 3121              	.LASF53:
+ 3122 02a4 73747263 		.ascii	"strcmp\000"
+ 3122      6D7000
+ 3123              	.LASF35:
+ 3124 02ab 62757474 		.ascii	"buttonChangedMs\000"
+ 3124      6F6E4368 
+ 3124      616E6765 
+ 3124      644D7300 
+ 3125              	.LASF19:
+ 3126 02bb 616E676C 		.ascii	"angle\000"
+ 3126      6500
+ 3127              	.LASF58:
+ 3128 02c1 50574D5F 		.ascii	"PWM_Servo_Start\000"
+ 3128      53657276 
+ 3128      6F5F5374 
+ 3128      61727400 
+ 3129              	.LASF67:
+ 3130 02d1 49544D5F 		.ascii	"ITM_RxBuffer\000"
+ 3130      52784275 
+ 3130      66666572 
+ 3130      00
+ 3131              	.LASF61:
+ 3132 02de 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
+ 3132      43313120 
+ 3132      352E342E 
+ 3132      31203230 
+ARM GAS  C:\Users\B660~1\AppData\Local\Temp\ccYQrur5.s 			page 66
+
+
+ 3132      31363036 
+ 3133 0311 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m3 -mthumb -g -O"
+ 3133      20726576 
+ 3133      6973696F 
+ 3133      6E203233 
+ 3133      37373135 
+ 3134 0344 67202D66 		.ascii	"g -ffunction-sections -ffat-lto-objects\000"
+ 3134      66756E63 
+ 3134      74696F6E 
+ 3134      2D736563 
+ 3134      74696F6E 
+ 3135              	.LASF29:
+ 3136 036c 68616E64 		.ascii	"handleCommand\000"
+ 3136      6C65436F 
+ 3136      6D6D616E 
+ 3136      6400
+ 3137              	.LASF26:
+ 3138 037a 61726775 		.ascii	"arguments\000"
+ 3138      6D656E74 
+ 3138      7300
+ 3139              	.LASF20:
+ 3140 0384 686F6C64 		.ascii	"holdMs\000"
+ 3140      4D7300
+ 3141              	.LASF41:
+ 3142 038b 636F6D6D 		.ascii	"command\000"
+ 3142      616E6400 
+ 3143              	.LASF52:
+ 3144 0393 55415254 		.ascii	"UART_PutChar\000"
+ 3144      5F507574 
+ 3144      43686172 
+ 3144      00
+ 3145              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran
